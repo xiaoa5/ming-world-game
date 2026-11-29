@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_deliberation/v3/player_deliberation_state.schema.json",
+  "title": "PlayerDeliberationStateV3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "player_revision", "month", "policy_catalog", "central_deliberation", "action_catalog", "local_assistance", "conversation_threads", "capabilities", "feedback"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schemaTag"},
+    "player_revision": {"type": "integer", "minimum": 0},
+    "month": {"type": "integer", "minimum": 0},
+    "policy_catalog": {"type": "array", "items": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json#/$defs/policy"}},
+    "central_deliberation": {"$ref": "#/$defs/central"},
+    "action_catalog": {"type": "array", "items": {"$ref": "#/$defs/action"}},
+    "local_assistance": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json#/$defs/local"},
+    "conversation_threads": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/centralThread"}, {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json#/$defs/localThread"}]}},
+    "capabilities": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json#/$defs/capabilities"},
+    "feedback": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json#/$defs/feedback"}
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "schemaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_deliberation_state"},
+        "version": {"const": 3}
+      }
+    },
+    "seat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seat_id", "office_label", "holder_name", "present", "required_for_vote", "veto_power", "veto_triggered", "stance_label", "concerns", "talks_used", "talks_limit", "talks_remaining", "hardened", "can_talk"],
+      "properties": {
+        "seat_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "present": {"type": "boolean"},
+        "required_for_vote": {"type": "boolean"},
+        "veto_power": {"type": "boolean"},
+        "veto_triggered": {"type": "boolean"},
+        "stance_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "concerns": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+        "talks_used": {"type": "integer", "minimum": 0},
+        "talks_limit": {"type": "integer", "minimum": 0},
+        "talks_remaining": {"type": "integer", "minimum": 0},
+        "hardened": {"type": "boolean"},
+        "can_talk": {"type": "boolean"}
+      }
+    },
+    "central": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "title", "procedure_id", "procedure_version", "phase", "phase_label", "authorization_status", "authorization_status_label", "vote_rule_label", "lifecycle_label", "quorum_required", "present_count", "support_required", "required_present", "veto_triggered", "seats", "votes", "vote_summary_labels", "procedural_legitimacy", "can_convene", "can_resolve", "can_shelve", "can_bypass"],
+      "properties": {
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "procedure_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "procedure_version": {"type": "integer", "minimum": 1},
+        "phase": {"enum": ["unavailable", "idle", "proposed", "lobbying", "convened", "passed", "rejected", "shelved", "bypassed"]},
+        "phase_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "authorization_status": {"enum": ["locked", "council", "bypass", "planned"]},
+        "authorization_status_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "vote_rule_label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "lifecycle_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "quorum_required": {"type": "integer", "minimum": 1},
+        "present_count": {"type": "integer", "minimum": 0},
+        "support_required": {"type": "integer", "minimum": 0},
+        "required_present": {"type": "boolean"},
+        "veto_triggered": {"type": "boolean"},
+        "seats": {"type": "array", "items": {"$ref": "#/$defs/seat"}},
+        "votes": {"type": "array", "items": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json#/$defs/vote"}},
+        "vote_summary_labels": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 160}},
+        "procedural_legitimacy": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json#/$defs/proceduralLegitimacy"},
+        "can_convene": {"type": "boolean"},
+        "can_resolve": {"type": "boolean"},
+        "can_shelve": {"type": "boolean"},
+        "can_bypass": {"type": "boolean"}
+      }
+    },
+    "turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaker", "speaker_label", "text", "outcome_label", "concern_label", "fallback", "citation_labels"],
+      "properties": {
+        "speaker": {"enum": ["player", "official"]},
+        "speaker_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "text": {"type": "string", "maxLength": 600},
+        "outcome_label": {"$ref": "#/$defs/nullableString"},
+        "concern_label": {"$ref": "#/$defs/nullableString"},
+        "fallback": {"type": "boolean"},
+        "citation_labels": {"type": "array", "maxItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 160}}
+      }
+    },
+    "centralThread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "policy_id", "policy_title", "office_label", "holder_name", "turns"],
+      "properties": {
+        "scope": {"const": "central"},
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "policy_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "turns": {"type": "array", "items": {"$ref": "#/$defs/turn"}}
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region", "region_label"],
+      "properties": {
+        "region": {"type": "string", "minLength": 1, "maxLength": 40},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "regionAmountQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "operation_shape", "region", "region_label", "amount", "legal", "authorized", "base_cost", "assisted_cost", "effective_cost", "assistance_status", "assistance_status_label", "can_start_local", "can_queue", "blocked_message"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "operation_shape": {"const": "region_amount"},
+        "region": {"type": "string", "minLength": 1, "maxLength": 40},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1, "maximum": 200},
+        "legal": {"type": "boolean"},
+        "authorized": {"type": "boolean"},
+        "base_cost": {"type": "number", "minimum": 0},
+        "assisted_cost": {"type": "number", "minimum": 0},
+        "effective_cost": {"type": "number", "minimum": 0},
+        "assistance_status": {"enum": ["none", "available", "pending", "matched", "unavailable"]},
+        "assistance_status_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "can_start_local": {"type": "boolean"},
+        "can_queue": {"type": "boolean"},
+        "blocked_message": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "amountOnlyQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "operation_shape", "amount", "legal", "authorized", "base_cost", "effective_cost", "can_queue", "blocked_message"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "operation_shape": {"const": "amount_only"},
+        "amount": {"type": "integer", "minimum": 1, "maximum": 200},
+        "legal": {"type": "boolean"},
+        "authorized": {"type": "boolean"},
+        "base_cost": {"type": "number", "minimum": 0},
+        "effective_cost": {"type": "number", "minimum": 0},
+        "can_queue": {"type": "boolean"},
+        "blocked_message": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "title", "group_label", "implementation_status", "implementation_status_label", "required_policy_id", "policy_gate_status", "policy_gate_status_label", "local_assistance_mode", "local_assistance_mode_label", "modifier_channel", "modifier_label", "operation_shape", "enabled", "regions", "amount_options", "quotes"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "group_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "implementation_status": {"enum": ["active", "planned"]},
+        "implementation_status_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "required_policy_id": {"$ref": "#/$defs/nullableString"},
+        "policy_gate_status": {"enum": ["not_required", "locked", "authorized", "planned"]},
+        "policy_gate_status_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "local_assistance_mode": {"enum": ["optional", "none", "planned"]},
+        "local_assistance_mode_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "modifier_channel": {"$ref": "#/$defs/nullableString"},
+        "modifier_label": {"$ref": "#/$defs/nullableString"},
+        "operation_shape": {"enum": ["region_amount", "amount_only"]},
+        "enabled": {"type": "boolean"},
+        "regions": {"type": "array", "items": {"$ref": "#/$defs/region"}},
+        "amount_options": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 200}, "uniqueItems": true},
+        "quotes": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/regionAmountQuote"}, {"$ref": "#/$defs/amountOnlyQuote"}]}}
+      },
+      "allOf": [
+        {"if": {"properties": {"operation_shape": {"const": "amount_only"}}}, "then": {"properties": {"regions": {"maxItems": 0}, "local_assistance_mode": {"const": "none"}, "modifier_channel": {"type": "null"}, "modifier_label": {"type": "null"}, "quotes": {"items": {"$ref": "#/$defs/amountOnlyQuote"}}}}},
+        {"if": {"properties": {"operation_shape": {"const": "region_amount"}}}, "then": {"properties": {"quotes": {"items": {"$ref": "#/$defs/regionAmountQuote"}}}}}
+      ]
+    }
+  }
+}

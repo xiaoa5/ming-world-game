@@ -1,0 +1,7 @@
+# Project upload ceiling; application-side bounded validation remains authoritative.
+[server]
+maxUploadSize = 4
+
+[runner]
+# Keep widget reruns on the active ScriptRunner until it yields the session lock.
+fastReruns = false

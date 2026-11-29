@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="大明印记">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b96d"/>
+      <stop offset="1" stop-color="#9f7037"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="84" height="84" rx="18" fill="#2a1e16" stroke="url(#g)" stroke-width="4"/>
+  <path d="M26 28h48M28 50h44M35 72h30" stroke="#d8b96d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 23v54M50 20v60M66 23v54" stroke="#b98949" stroke-width="3" opacity=".82"/>
+  <circle cx="50" cy="50" r="33" fill="none" stroke="#a63a2a" stroke-width="2" opacity=".72"/>
+</svg>

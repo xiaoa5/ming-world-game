@@ -1,0 +1,129 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/world.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": {
+        "name": "mwe.save.world",
+        "version": 1
+      }
+    },
+    "world": {
+      "additionalProperties": false,
+      "properties": {
+        "active_campaign": {},
+        "active_central_deliberation": {},
+        "active_issues": {},
+        "active_local_cooperation": {},
+        "ai_powers_enabled": {},
+        "armies": {},
+        "audience_signals": {},
+        "bankruptcy_streak": {},
+        "battle_log": {},
+        "campaign_history": {},
+        "campaign_log": {},
+        "capital": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^": {}
+          },
+          "type": "object"
+        },
+        "capital_history": {},
+        "central_authorization_grants": {},
+        "central_deliberation_cooldowns": {},
+        "central_deliberation_history": {},
+        "characters": {},
+        "cities": {},
+        "consensus": {},
+        "control_log": {},
+        "delegated_command": {},
+        "dialogue_log": {},
+        "dushi_budget_enabled": {},
+        "edict_log": {},
+        "edict_queue": {},
+        "event_flags": {},
+        "event_layer_enabled": {},
+        "event_log": {},
+        "experiment": {},
+        "experiment_log": {},
+        "fact_log": {},
+        "features": {},
+        "fiscal_effect_log": {},
+        "fixed_claims": {},
+        "flags": {},
+        "fog_level": {},
+        "game_over": {},
+        "gentry_flight_log": {},
+        "grant_consumption_ledger": {},
+        "interactive_campaign": {},
+        "issue_log": {},
+        "last_fiscal": {},
+        "last_reserve_ledger": {},
+        "last_seen": {},
+        "legitimacy": {},
+        "liao": {},
+        "liao_cost_enabled": {},
+        "local_cooperation_grants": {},
+        "local_cooperation_history": {},
+        "memory_log": {},
+        "message_log": {},
+        "message_queue": {},
+        "month": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "npc_memory": {},
+        "observer_log": {},
+        "occupation_log": {},
+        "officials": {},
+        "pending_orders": {},
+        "personnel_log": {},
+        "policy_authorization_ledger": {},
+        "policy_authorizations": {},
+        "power_agent_log": {},
+        "powers": {},
+        "procedural_legitimacy_ledger": {},
+        "provinces": {},
+        "rebel_peak": {},
+        "regions": {},
+        "relations": {},
+        "run_config": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^": {}
+          },
+          "type": "object"
+        },
+        "run_id": {},
+        "seats": {},
+        "seed": {
+          "type": "integer"
+        },
+        "survival_target_months": {},
+        "tech": {},
+        "tech_gating_enabled": {},
+        "trade_routes": {},
+        "transport_cut_receipts": {},
+        "transport_reform": {},
+        "treasury": {},
+        "unit_tier": {}
+      },
+      "required": [
+        "month",
+        "game_over",
+        "capital",
+        "run_config",
+        "seed"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "world"
+  ],
+  "title": "MingWorldEngineSaveWorldV1",
+  "type": "object"
+}

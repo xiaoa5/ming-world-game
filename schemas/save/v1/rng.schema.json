@@ -1,0 +1,44 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/rng.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "algorithm": {
+      "const": "python_random_mt19937"
+    },
+    "gauss_next": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.rng",
+        "version": 1
+      }
+    },
+    "state_vector": {
+      "items": {
+        "maximum": 4294967295,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 625,
+      "minItems": 625,
+      "type": "array"
+    },
+    "state_version": {
+      "const": 3
+    }
+  },
+  "required": [
+    "schema",
+    "algorithm",
+    "state_version",
+    "state_vector",
+    "gauss_next"
+  ],
+  "title": "MingWorldEngineSaveRngV1",
+  "type": "object"
+}

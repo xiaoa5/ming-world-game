@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_delegation/v1/player_delegation_event.schema.json",
+  "title": "PlayerDelegationEventV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event", "nonce", "expected_player_revision", "payload"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schemaTag"},
+    "event": {"enum": ["delegation_issue_mandate", "delegation_update_capabilities", "delegation_issue_operational_order", "delegation_talk_to_holder", "delegation_transfer_to_current_holder", "delegation_revoke_mandate", "delegation_complete_handover"]},
+    "nonce": {"type": "string", "minLength": 1, "maxLength": 128},
+    "expected_player_revision": {"type": "integer", "minimum": 0},
+    "payload": {"oneOf": [{"$ref": "#/$defs/mandatePayload"}, {"$ref": "#/$defs/capabilitiesPayload"}, {"$ref": "#/$defs/orderPayload"}, {"$ref": "#/$defs/talkPayload"}, {"$ref": "#/$defs/emptyPayload"}, {"$ref": "#/$defs/confirmedPayload"}]}
+  },
+  "allOf": [
+    {"if": {"properties": {"event": {"const": "delegation_issue_mandate"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/mandatePayload"}}}},
+    {"if": {"properties": {"event": {"const": "delegation_update_capabilities"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/capabilitiesPayload"}}}},
+    {"if": {"properties": {"event": {"const": "delegation_issue_operational_order"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/orderPayload"}}}},
+    {"if": {"properties": {"event": {"const": "delegation_talk_to_holder"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/talkPayload"}}}},
+    {"if": {"properties": {"event": {"const": "delegation_transfer_to_current_holder"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/emptyPayload"}}}},
+    {"if": {"properties": {"event": {"const": "delegation_revoke_mandate"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/confirmedPayload"}}}},
+    {"if": {"properties": {"event": {"const": "delegation_complete_handover"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/confirmedPayload"}}}}
+  ],
+  "$defs": {
+    "schemaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {"name": {"const": "mwe.player_delegation_event"}, "version": {"const": 1}}
+    },
+    "mandatePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template_id"],
+      "properties": {"template_id": {"const": "liaodong_full_command_v1"}}
+    },
+    "capabilitiesPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled_capability_ids"],
+      "properties": {
+        "enabled_capability_ids": {
+          "type": "array",
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {"enum": ["hold_assigned_formations", "move_assigned_formations", "attack_with_assigned_formations", "reinforce_assigned_formations", "resupply_assigned_formations"]}
+        }
+      }
+    },
+    "orderPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order_id"],
+      "properties": {"order_id": {"const": "capital_relief_v1"}}
+    },
+    "talkPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argument"],
+      "properties": {"argument": {"type": "string", "minLength": 1, "maxLength": 600}}
+    },
+    "emptyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 0
+    },
+    "confirmedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed"],
+      "properties": {"confirmed": {"const": true}}
+    }
+  }
+}

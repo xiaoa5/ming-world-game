@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_ui/v1/player_event.schema.json",
+  "title": "PlayerEventV1",
+  "description": "Strict mutation-event contract for the Ming World Engine player session.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/queue_add_action"
+    },
+    {
+      "$ref": "#/$defs/queue_remove"
+    },
+    {
+      "$ref": "#/$defs/queue_move"
+    },
+    {
+      "$ref": "#/$defs/queue_clear"
+    },
+    {
+      "$ref": "#/$defs/execute_month"
+    },
+    {
+      "$ref": "#/$defs/campaign_choice"
+    },
+    {
+      "$ref": "#/$defs/new_game"
+    }
+  ],
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "mwe.player_event"
+        },
+        "version": {
+          "const": 1
+        }
+      }
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "empty_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 0
+    },
+    "queue_add_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "army": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "type": "integer"
+        }
+      }
+    },
+    "queue_remove_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queue_id"
+      ],
+      "properties": {
+        "queue_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "queue_move_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queue_id",
+        "to_index"
+      ],
+      "properties": {
+        "queue_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "campaign_choice_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "choice_id"
+      ],
+      "properties": {
+        "choice_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "new_game_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_pack_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "chapter_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view_mode": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "queue_add_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "event",
+        "nonce",
+        "expected_revision",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/schema_tag"
+        },
+        "event": {
+          "const": "queue_add_action"
+        },
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/expected_revision"
+        },
+        "payload": {
+          "$ref": "#/$defs/queue_add_payload"
+        }
+      }
+    },
+    "queue_remove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "event",
+        "nonce",
+        "expected_revision",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/schema_tag"
+        },
+        "event": {
+          "const": "queue_remove"
+        },
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/expected_revision"
+        },
+        "payload": {
+          "$ref": "#/$defs/queue_remove_payload"
+        }
+      }
+    },
+    "queue_move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "event",
+        "nonce",
+        "expected_revision",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/schema_tag"
+        },
+        "event": {
+          "const": "queue_move"
+        },
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/expected_revision"
+        },
+        "payload": {
+          "$ref": "#/$defs/queue_move_payload"
+        }
+      }
+    },
+    "queue_clear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "event",
+        "nonce",
+        "expected_revision",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/schema_tag"
+        },
+        "event": {
+          "const": "queue_clear"
+        },
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/expected_revision"
+        },
+        "payload": {
+          "$ref": "#/$defs/empty_payload"
+        }
+      }
+    },
+    "execute_month": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "event",
+        "nonce",
+        "expected_revision",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/schema_tag"
+        },
+        "event": {
+          "const": "execute_month"
+        },
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/expected_revision"
+        },
+        "payload": {
+          "$ref": "#/$defs/empty_payload"
+        }
+      }
+    },
+    "campaign_choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "event",
+        "nonce",
+        "expected_revision",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/schema_tag"
+        },
+        "event": {
+          "const": "campaign_choice"
+        },
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/expected_revision"
+        },
+        "payload": {
+          "$ref": "#/$defs/campaign_choice_payload"
+        }
+      }
+    },
+    "new_game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "event",
+        "nonce",
+        "expected_revision",
+        "payload"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/schema_tag"
+        },
+        "event": {
+          "const": "new_game"
+        },
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/expected_revision"
+        },
+        "payload": {
+          "$ref": "#/$defs/new_game_payload"
+        }
+      }
+    }
+  }
+}

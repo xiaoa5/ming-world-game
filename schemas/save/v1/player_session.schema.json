@@ -1,0 +1,115 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/player_session.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "chapter_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "feature_overrides": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "feedback": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "history_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "last_campaign_result": {},
+    "last_month_receipt": {},
+    "next_queue_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "observed": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "observed_month": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "pending_orders": {
+      "items": {},
+      "type": "array"
+    },
+    "processed_nonce_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "processed_nonces": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "profile_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "recent_history": {
+      "items": {},
+      "type": "array"
+    },
+    "revision": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "scenario_pack_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.player_session",
+        "version": 1
+      }
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "view_mode": {
+      "enum": [
+        "player_truth",
+        "player_fog"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "profile_id",
+    "scenario_pack_id",
+    "seed",
+    "chapter_id",
+    "view_mode",
+    "feature_overrides",
+    "pending_orders",
+    "revision",
+    "processed_nonces",
+    "observed",
+    "observed_month",
+    "last_month_receipt",
+    "last_campaign_result",
+    "recent_history",
+    "feedback",
+    "next_queue_number",
+    "processed_nonce_limit",
+    "history_limit"
+  ],
+  "title": "MingWorldEngineSavePlayerSessionV1",
+  "type": "object"
+}

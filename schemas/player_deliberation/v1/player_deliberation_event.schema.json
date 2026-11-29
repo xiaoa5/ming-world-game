@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_deliberation/v1/player_deliberation_event.schema.json",
+  "title": "PlayerDeliberationEventV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event", "nonce", "expected_player_revision", "payload"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schema_tag"},
+    "event": {"$ref": "#/$defs/event_kind"},
+    "nonce": {"type": "string", "minLength": 1, "maxLength": 128},
+    "expected_player_revision": {"type": "integer", "minimum": 0},
+    "payload": {}
+  },
+  "oneOf": [
+    {"properties": {"event": {"const": "deliberation_start_policy"}, "payload": {"$ref": "#/$defs/policy_payload"}}},
+    {"properties": {"event": {"const": "deliberation_talk_central"}, "payload": {"$ref": "#/$defs/talk_central_payload"}}},
+    {"properties": {"event": {"const": "deliberation_convene_central"}, "payload": {"$ref": "#/$defs/empty_payload"}}},
+    {"properties": {"event": {"const": "deliberation_resolve_vote"}, "payload": {"$ref": "#/$defs/empty_payload"}}},
+    {"properties": {"event": {"const": "deliberation_shelve_central"}, "payload": {"$ref": "#/$defs/empty_payload"}}},
+    {"properties": {"event": {"const": "deliberation_bypass_policy"}, "payload": {"$ref": "#/$defs/bypass_payload"}}},
+    {"properties": {"event": {"const": "deliberation_start_local"}, "payload": {"$ref": "#/$defs/operation_payload"}}},
+    {"properties": {"event": {"const": "deliberation_talk_local"}, "payload": {"$ref": "#/$defs/talk_local_payload"}}},
+    {"properties": {"event": {"const": "deliberation_request_local"}, "payload": {"$ref": "#/$defs/empty_payload"}}},
+    {"properties": {"event": {"const": "deliberation_abandon_local"}, "payload": {"$ref": "#/$defs/empty_payload"}}},
+    {"properties": {"event": {"const": "deliberation_queue_operation"}, "payload": {"$ref": "#/$defs/operation_payload"}}}
+  ],
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_deliberation_event"},
+        "version": {"const": 1}
+      }
+    },
+    "event_kind": {
+      "enum": [
+        "deliberation_start_policy",
+        "deliberation_talk_central",
+        "deliberation_convene_central",
+        "deliberation_resolve_vote",
+        "deliberation_shelve_central",
+        "deliberation_bypass_policy",
+        "deliberation_start_local",
+        "deliberation_talk_local",
+        "deliberation_request_local",
+        "deliberation_abandon_local",
+        "deliberation_queue_operation"
+      ]
+    },
+    "empty_payload": {"type": "object", "additionalProperties": false, "maxProperties": 0},
+    "policy_id": {"const": "land_survey"},
+    "policy_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id"],
+      "properties": {"policy_id": {"$ref": "#/$defs/policy_id"}}
+    },
+    "operation_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "region", "amount"],
+      "properties": {
+        "policy_id": {"$ref": "#/$defs/policy_id"},
+        "region": {"type": "string", "minLength": 1, "maxLength": 40},
+        "amount": {"type": "integer", "minimum": 1, "maximum": 50}
+      }
+    },
+    "argument": {"type": "string", "minLength": 1, "maxLength": 600},
+    "talk_central_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seat_id", "argument"],
+      "properties": {
+        "seat_id": {"enum": ["office:grand_secretary", "office:revenue_minister", "office:censor_in_chief"]},
+        "argument": {"$ref": "#/$defs/argument"}
+      }
+    },
+    "talk_local_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argument"],
+      "properties": {"argument": {"$ref": "#/$defs/argument"}}
+    },
+    "bypass_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "confirmed"],
+      "properties": {
+        "policy_id": {"$ref": "#/$defs/policy_id"},
+        "confirmed": {"const": true}
+      }
+    }
+  }
+}

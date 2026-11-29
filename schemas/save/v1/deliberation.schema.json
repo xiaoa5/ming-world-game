@@ -1,0 +1,76 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/deliberation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "central_conversations": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "feedback": {},
+    "historical_source_grep_in_deliberation": {
+      "type": "boolean"
+    },
+    "local_conversations": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "next_turn_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "nonce_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "processed_nonces": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.deliberation_runtime",
+        "version": 1
+      }
+    },
+    "source_traces": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "thread_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "turn_limit": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "central_conversations",
+    "local_conversations",
+    "source_traces",
+    "feedback",
+    "processed_nonces",
+    "next_turn_number",
+    "nonce_limit",
+    "thread_limit",
+    "turn_limit",
+    "historical_source_grep_in_deliberation"
+  ],
+  "title": "MingWorldEngineSaveDeliberationV1",
+  "type": "object"
+}

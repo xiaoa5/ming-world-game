@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_delegation/v1/player_delegation_state.schema.json",
+  "title": "PlayerDelegationStateV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "player_revision", "month", "office", "mandate", "capability_checklist", "assigned_formations", "operational_order", "observation_summary", "mandate_report", "conversation", "capabilities", "feedback"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schemaTag"},
+    "player_revision": {"type": "integer", "minimum": 0},
+    "month": {"type": "integer", "minimum": 0},
+    "office": {"$ref": "#/$defs/office"},
+    "mandate": {"$ref": "#/$defs/mandate"},
+    "capability_checklist": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/capabilityChecklistItem"}},
+    "assigned_formations": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/assignedFormation"}},
+    "operational_order": {"$ref": "#/$defs/operationalOrder"},
+    "observation_summary": {"$ref": "#/$defs/observationSummary"},
+    "mandate_report": {"$ref": "#/$defs/mandateReport"},
+    "conversation": {"$ref": "#/$defs/conversation"},
+    "capabilities": {"$ref": "#/$defs/eventCapabilities"},
+    "feedback": {"$ref": "#/$defs/feedback"}
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"], "maxLength": 320},
+    "schemaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_delegation_state"},
+        "version": {"const": 1}
+      }
+    },
+    "office": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["office_label", "holder_name", "status"],
+      "properties": {
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "status": {"enum": ["vacant", "filled"]}
+      }
+    },
+    "mandate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "status_label", "title", "holder_name", "issued_month", "direct_control_blocked"],
+      "properties": {
+        "status": {"enum": ["none", "active", "stale_holder", "revoked_pending_handover", "handover_complete", "invalid"]},
+        "status_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"$ref": "#/$defs/nullableString"},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "issued_month": {"type": ["integer", "null"], "minimum": 0},
+        "direct_control_blocked": {"type": "boolean"}
+      }
+    },
+    "capabilityChecklistItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability_id", "label", "enabled"],
+      "properties": {
+        "capability_id": {"enum": ["hold_assigned_formations", "move_assigned_formations", "attack_with_assigned_formations", "reinforce_assigned_formations", "resupply_assigned_formations"]},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "enabled": {"type": "boolean"}
+      }
+    },
+    "assignedFormation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "status", "location_label", "direct_control_blocked", "blocked_code", "blocked_message"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "status": {"type": "string", "minLength": 1, "maxLength": 80},
+        "location_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "direct_control_blocked": {"const": true},
+        "blocked_code": {"const": "delegated_command_active"},
+        "blocked_message": {"type": "string", "minLength": 1, "maxLength": 320}
+      }
+    },
+    "operationalOrder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "title", "objective_label", "allowed_region_labels", "expires_when_label"],
+      "properties": {
+        "status": {"enum": ["none", "active"]},
+        "title": {"$ref": "#/$defs/nullableString"},
+        "objective_label": {"$ref": "#/$defs/nullableString"},
+        "allowed_region_labels": {"type": "array", "maxItems": 32, "items": {"type": "string", "minLength": 1, "maxLength": 160}},
+        "expires_when_label": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "band": {"type": ["string", "null"], "enum": ["low", "medium", "high", null]},
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "label", "location_label", "status_label", "freshness", "confidence", "commandable", "strength_band", "supply_band", "morale_band", "fatigue_band", "unrest_band", "misery_band"],
+      "properties": {
+        "category": {"enum": ["own_local", "own_formation", "friendly_formation", "enemy_contact"]},
+        "label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "location_label": {"$ref": "#/$defs/nullableString"},
+        "status_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "freshness": {"enum": ["current", "recent", "stale"]},
+        "confidence": {"enum": ["direct", "high", "medium"]},
+        "commandable": {"type": "boolean"},
+        "strength_band": {"$ref": "#/$defs/band"},
+        "supply_band": {"$ref": "#/$defs/band"},
+        "morale_band": {"$ref": "#/$defs/band"},
+        "fatigue_band": {"$ref": "#/$defs/band"},
+        "unrest_band": {"$ref": "#/$defs/band"},
+        "misery_band": {"$ref": "#/$defs/band"}
+      }
+    },
+    "observationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["own_local", "own_formations", "friendly_formations", "enemy_last_contacts"],
+      "properties": {
+        "own_local": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/observation"}},
+        "own_formations": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/observation"}},
+        "friendly_formations": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/observation"}},
+        "enemy_last_contacts": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/observation"}}
+      }
+    },
+    "mandateReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "public_report", "own_formation_labels", "friendly_support_labels", "enemy_contact_labels", "requests", "risks"],
+      "properties": {
+        "status": {"enum": ["ready", "unavailable"]},
+        "public_report": {"type": "string", "minLength": 1, "maxLength": 320},
+        "own_formation_labels": {"type": "array", "maxItems": 64, "items": {"type": "string", "minLength": 1, "maxLength": 160}},
+        "friendly_support_labels": {"type": "array", "maxItems": 64, "items": {"type": "string", "minLength": 1, "maxLength": 160}},
+        "enemy_contact_labels": {"type": "array", "maxItems": 64, "items": {"type": "string", "minLength": 1, "maxLength": 160}},
+        "requests": {"type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 320}},
+        "risks": {"type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 320}}
+      }
+    },
+    "conversationTurn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turn_number", "speaker", "speaker_label", "text", "outcome", "doctrine_code", "fallback"],
+      "properties": {
+        "turn_number": {"type": "integer", "minimum": 1},
+        "speaker": {"enum": ["emperor", "holder"]},
+        "speaker_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "text": {"type": "string", "minLength": 1, "maxLength": 600},
+        "outcome": {"type": ["string", "null"], "enum": ["swayed", "unmoved", "offended", null]},
+        "doctrine_code": {"type": ["string", "null"], "enum": ["defend_frontier", "relieve_capital", "preserve_force", "prioritize_supply", "seek_battle", "insufficient_evidence", null]},
+        "fallback": {"type": "boolean"}
+      }
+    },
+    "conversation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["holder_name", "talks_used", "talks_limit", "talks_remaining", "doctrine_code", "turns"],
+      "properties": {
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "talks_used": {"type": "integer", "minimum": 0},
+        "talks_limit": {"type": "integer", "minimum": 0},
+        "talks_remaining": {"type": "integer", "minimum": 0},
+        "doctrine_code": {"type": ["string", "null"], "enum": ["defend_frontier", "relieve_capital", "preserve_force", "prioritize_supply", "seek_battle", "insufficient_evidence", null]},
+        "turns": {"type": "array", "maxItems": 24, "items": {"$ref": "#/$defs/conversationTurn"}}
+      }
+    },
+    "eventCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_kinds"],
+      "properties": {
+        "event_kinds": {"type": "array", "maxItems": 7, "uniqueItems": true, "items": {"enum": ["delegation_issue_mandate", "delegation_update_capabilities", "delegation_issue_operational_order", "delegation_talk_to_holder", "delegation_transfer_to_current_holder", "delegation_revoke_mandate", "delegation_complete_handover"]}}
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "code", "message"],
+      "properties": {
+        "kind": {"enum": ["notice", "success", "warning", "error"]},
+        "code": {"type": "string", "minLength": 1, "maxLength": 80},
+        "message": {"type": "string", "minLength": 1, "maxLength": 320}
+      }
+    }
+  }
+}

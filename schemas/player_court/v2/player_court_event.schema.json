@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_court/v2/player_court_event.schema.json",
+  "title": "PlayerCourtEventV2",
+  "description": "Strict Court V2 envelope for dialogue, tickets and queue-only personnel operations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event", "nonce", "expected_player_revision", "payload"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schema_tag"},
+    "event": {
+      "enum": [
+        "court_ask_official",
+        "court_request_ticket",
+        "court_queue_proposal",
+        "court_reject_ticket",
+        "court_shelve_ticket",
+        "court_clear_conversation",
+        "court_redraft_ticket",
+        "court_select_office",
+        "court_queue_appointment",
+        "court_queue_dismissal",
+        "court_queue_recall"
+      ]
+    },
+    "nonce": {"type": "string", "minLength": 1, "maxLength": 128},
+    "expected_player_revision": {"type": "integer", "minimum": 0},
+    "payload": {}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "event": {"const": "court_ask_official"},
+        "payload": {"$ref": "#/$defs/ask_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_request_ticket"},
+        "payload": {"$ref": "#/$defs/request_ticket_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_queue_proposal"},
+        "payload": {"$ref": "#/$defs/queue_proposal_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_reject_ticket"},
+        "payload": {"$ref": "#/$defs/ticket_id_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_shelve_ticket"},
+        "payload": {"$ref": "#/$defs/ticket_id_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_clear_conversation"},
+        "payload": {"$ref": "#/$defs/conversation_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_redraft_ticket"},
+        "payload": {"$ref": "#/$defs/redraft_ticket_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_select_office"},
+        "payload": {"$ref": "#/$defs/office_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_queue_appointment"},
+        "payload": {"$ref": "#/$defs/appointment_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_queue_dismissal"},
+        "payload": {"$ref": "#/$defs/office_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_queue_recall"},
+        "payload": {"$ref": "#/$defs/character_payload"}
+      }
+    }
+  ],
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_court_event"},
+        "version": {"const": 2}
+      }
+    },
+    "id160": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ask_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["office_id", "question"],
+      "properties": {
+        "office_id": {"$ref": "#/$defs/id160"},
+        "question": {"type": "string", "minLength": 1, "maxLength": 600}
+      }
+    },
+    "request_ticket_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question": {"type": "string", "maxLength": 600}
+      }
+    },
+    "redraft_ticket_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ticket_id"],
+      "properties": {
+        "ticket_id": {"$ref": "#/$defs/id160"},
+        "question": {"type": "string", "maxLength": 600}
+      }
+    },
+    "queue_proposal_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ticket_id", "proposal_index"],
+      "properties": {
+        "ticket_id": {"$ref": "#/$defs/id160"},
+        "proposal_index": {"type": "integer", "minimum": 0, "maximum": 2}
+      }
+    },
+    "ticket_id_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ticket_id"],
+      "properties": {
+        "ticket_id": {"$ref": "#/$defs/id160"}
+      }
+    },
+    "conversation_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conversation_id"],
+      "properties": {
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 321
+        }
+      }
+    },
+    "office_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["office_id"],
+      "properties": {
+        "office_id": {"$ref": "#/$defs/id160"}
+      }
+    },
+    "character_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["character_id"],
+      "properties": {
+        "character_id": {"$ref": "#/$defs/id160"}
+      }
+    },
+    "appointment_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["office_id", "character_id"],
+      "properties": {
+        "office_id": {"$ref": "#/$defs/id160"},
+        "character_id": {"$ref": "#/$defs/id160"}
+      }
+    }
+  }
+}

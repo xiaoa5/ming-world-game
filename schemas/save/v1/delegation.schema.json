@@ -1,0 +1,77 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/delegation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "conversations": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "doctrine_by_thread": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "feedback": {},
+    "latest_report_by_thread": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "next_turn_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "nonce_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "processed_nonces": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.delegation_runtime",
+        "version": 1
+      }
+    },
+    "talk_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "thread_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "turn_limit": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "conversations",
+    "processed_nonces",
+    "doctrine_by_thread",
+    "latest_report_by_thread",
+    "feedback",
+    "next_turn_number",
+    "nonce_limit",
+    "thread_limit",
+    "turn_limit",
+    "talk_limit"
+  ],
+  "title": "MingWorldEngineSaveDelegationV1",
+  "type": "object"
+}

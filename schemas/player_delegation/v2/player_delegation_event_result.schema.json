@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_delegation/v2/player_delegation_event_result.schema.json",
+  "title": "PlayerDelegationEventResultV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "accepted", "applied", "duplicate", "player_revision_before", "player_revision_after", "error_code", "message", "state", "judgment", "fallback", "fallback_reason", "staging_events"],
+  "properties": {
+    "schema": {"$ref": "https://ming-world-engine.invalid/schemas/player_delegation/v2/player_delegation_event_result.schema.json#/$defs/schemaTag"},
+    "accepted": {"type": "boolean"},
+    "applied": {"type": "boolean"},
+    "duplicate": {"type": "boolean"},
+    "player_revision_before": {"type": "integer", "minimum": 0},
+    "player_revision_after": {"type": "integer", "minimum": 0},
+    "error_code": {"type": ["string", "null"], "minLength": 1, "maxLength": 80},
+    "message": {"type": "string", "minLength": 1, "maxLength": 320},
+    "state": {"$ref": "https://ming-world-engine.invalid/schemas/player_delegation/v2/player_delegation_state.schema.json"},
+    "judgment": {"oneOf": [{"type": "null"}, {"$ref": "https://ming-world-engine.invalid/schemas/player_delegation/v2/player_delegation_event_result.schema.json#/$defs/judgment"}]},
+    "fallback": {"type": "boolean"},
+    "fallback_reason": {"type": ["string", "null"], "maxLength": 80},
+    "staging_events": {"type": "array", "maxItems": 1, "items": {"$ref": "https://ming-world-engine.invalid/schemas/player_delegation/v2/player_delegation_event_result.schema.json#/$defs/stagingEvent"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"duplicate": {"const": true}}}, "then": {"properties": {"accepted": {"const": false}, "applied": {"const": false}, "fallback": {"const": false}, "fallback_reason": {"type": "null"}, "staging_events": {"maxItems": 0}}}},
+    {"if": {"properties": {"accepted": {"const": true}}}, "then": {"properties": {"applied": {"const": true}, "duplicate": {"const": false}, "error_code": {"type": "null"}}}},
+    {"if": {"properties": {"applied": {"const": false}}}, "then": {"properties": {"accepted": {"const": false}, "fallback": {"const": false}, "fallback_reason": {"type": "null"}, "staging_events": {"maxItems": 0}}}},
+    {"if": {"properties": {"applied": {"const": false}, "duplicate": {"const": false}}}, "then": {"properties": {"error_code": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"accepted": {"const": false}, "applied": {"const": true}}}, "then": {"properties": {"fallback": {"const": true}, "error_code": {"type": "null"}}}},
+    {"if": {"properties": {"fallback": {"const": true}}}, "then": {"properties": {"accepted": {"const": false}, "applied": {"const": true}, "duplicate": {"const": false}, "fallback_reason": {"type": "string", "minLength": 1}, "judgment": {"$ref": "https://ming-world-engine.invalid/schemas/player_delegation/v2/player_delegation_event_result.schema.json#/$defs/fallbackJudgment"}}}, "else": {"properties": {"fallback_reason": {"type": "null"}}}}
+  ],
+  "$defs": {
+    "schemaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {"name": {"const": "mwe.player_delegation_event_result"}, "version": {"const": 2}}
+    },
+    "judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "doctrine_code", "public_reason"],
+      "properties": {
+        "outcome": {"enum": ["swayed", "unmoved", "offended"]},
+        "doctrine_code": {"enum": ["defend_frontier", "relieve_capital", "preserve_force", "prioritize_supply", "seek_battle", "insufficient_evidence"]},
+        "public_reason": {"type": "string", "minLength": 12, "maxLength": 180}
+      }
+    },
+    "fallbackJudgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "doctrine_code", "public_reason"],
+      "properties": {
+        "outcome": {"const": "unmoved"},
+        "doctrine_code": {"const": "insufficient_evidence"},
+        "public_reason": {"type": "string", "minLength": 12, "maxLength": 180}
+      }
+    },
+    "stagingEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "message"],
+      "properties": {
+        "kind": {"enum": ["mandate_issued", "capabilities_updated", "operational_order_issued", "holder_judgment", "dushi_intents_selected", "dushi_intent_applied", "dushi_report_ready", "mandate_stale", "mandate_revoked", "handover_completed"]},
+        "message": {"type": "string", "minLength": 1, "maxLength": 320},
+        "outcome": {"enum": ["swayed", "unmoved", "offended"]},
+        "doctrine_code": {"enum": ["defend_frontier", "relieve_capital", "preserve_force", "prioritize_supply", "seek_battle", "insufficient_evidence"]},
+        "fallback": {"type": "boolean"}
+      }
+    }
+  }
+}

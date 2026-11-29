@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_court/v1/player_court_event.schema.json",
+  "title": "PlayerCourtEventV1",
+  "description": "Strict input envelope for session-only Court operations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event", "nonce", "expected_player_revision", "payload"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schema_tag"},
+    "event": {
+      "enum": [
+        "court_ask_official",
+        "court_request_ticket",
+        "court_queue_proposal",
+        "court_reject_ticket",
+        "court_shelve_ticket",
+        "court_clear_conversation"
+      ]
+    },
+    "nonce": {"type": "string", "minLength": 1, "maxLength": 128},
+    "expected_player_revision": {"type": "integer", "minimum": 0},
+    "payload": {"type": "object"}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "event": {"const": "court_ask_official"},
+        "payload": {"$ref": "#/$defs/ask_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_request_ticket"},
+        "payload": {"$ref": "#/$defs/request_ticket_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_queue_proposal"},
+        "payload": {"$ref": "#/$defs/queue_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_reject_ticket"},
+        "payload": {"$ref": "#/$defs/ticket_id_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_shelve_ticket"},
+        "payload": {"$ref": "#/$defs/ticket_id_payload"}
+      }
+    },
+    {
+      "properties": {
+        "event": {"const": "court_clear_conversation"},
+        "payload": {"$ref": "#/$defs/conversation_payload"}
+      }
+    }
+  ],
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_court_event"},
+        "version": {"const": 1}
+      }
+    },
+    "ask_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["office_id", "question"],
+      "properties": {
+        "office_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "question": {"type": "string", "minLength": 1, "maxLength": 600}
+      }
+    },
+    "request_ticket_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question": {"type": "string", "maxLength": 600}
+      }
+    },
+    "queue_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ticket_id", "proposal_index"],
+      "properties": {
+        "ticket_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "proposal_index": {"type": "integer", "minimum": 0, "maximum": 2}
+      }
+    },
+    "ticket_id_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ticket_id"],
+      "properties": {
+        "ticket_id": {"type": "string", "minLength": 1, "maxLength": 160}
+      }
+    },
+    "conversation_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conversation_id"],
+      "properties": {
+        "conversation_id": {"type": "string", "minLength": 1, "maxLength": 321}
+      }
+    }
+  }
+}

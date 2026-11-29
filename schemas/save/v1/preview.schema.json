@@ -1,0 +1,46 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/preview.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "active_campaign": {
+      "type": "boolean"
+    },
+    "active_order": {
+      "type": "boolean"
+    },
+    "capital": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "chapter_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "month": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "profile_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.preview",
+        "version": 1
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "month",
+    "chapter_id",
+    "capital",
+    "profile_id",
+    "active_campaign",
+    "active_order"
+  ],
+  "title": "MingWorldEngineSavePreviewV1",
+  "type": "object"
+}

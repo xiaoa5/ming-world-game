@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_state.schema.json",
+  "title": "PlayerDeliberationStateV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "player_revision",
+    "month",
+    "policy_catalog",
+    "central_deliberation",
+    "action_catalog",
+    "local_assistance",
+    "conversation_threads",
+    "capabilities",
+    "feedback"
+  ],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schemaTag"},
+    "player_revision": {"type": "integer", "minimum": 0},
+    "month": {"type": "integer", "minimum": 0},
+    "policy_catalog": {"type": "array", "items": {"$ref": "#/$defs/policy"}},
+    "central_deliberation": {"$ref": "#/$defs/central"},
+    "action_catalog": {"type": "array", "items": {"$ref": "#/$defs/action"}},
+    "local_assistance": {"$ref": "#/$defs/local"},
+    "conversation_threads": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/centralThread"}, {"$ref": "#/$defs/localThread"}]}},
+    "capabilities": {"$ref": "#/$defs/capabilities"},
+    "feedback": {"$ref": "#/$defs/feedback"}
+  },
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "nullableNumber": {"type": ["number", "null"]},
+    "nullableInteger": {"type": ["integer", "null"]},
+    "schemaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_deliberation_state"},
+        "version": {"const": 2}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "title", "group_label", "summary", "implementation_status", "implementation_status_label", "authorization_status", "authorization_status_label", "central_rule_label", "lifecycle_label", "unlocked_action_ids", "can_start_central"],
+      "properties": {
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "group_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "summary": {"type": "string", "minLength": 1, "maxLength": 320},
+        "implementation_status": {"enum": ["active", "planned"]},
+        "implementation_status_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "authorization_status": {"enum": ["locked", "council", "bypass", "planned"]},
+        "authorization_status_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "central_rule_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "lifecycle_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "unlocked_action_ids": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 160}, "uniqueItems": true},
+        "can_start_central": {"type": "boolean"}
+      }
+    },
+    "seat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seat_id", "office_label", "holder_name", "present", "stance_label", "concerns", "talks_used", "talks_limit", "talks_remaining", "hardened", "can_talk"],
+      "properties": {
+        "seat_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "present": {"type": "boolean"},
+        "stance_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "concerns": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+        "talks_used": {"type": "integer", "minimum": 0},
+        "talks_limit": {"type": "integer", "minimum": 0},
+        "talks_remaining": {"type": "integer", "minimum": 0},
+        "hardened": {"type": "boolean"},
+        "can_talk": {"type": "boolean"}
+      }
+    },
+    "vote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ordinal", "seat_id", "office_label", "holder_name", "vote", "vote_label"],
+      "properties": {
+        "ordinal": {"type": "integer", "minimum": 0},
+        "seat_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "vote": {"enum": ["support", "oppose", "abstain", "absent"]},
+        "vote_label": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "proceduralLegitimacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "label"],
+      "properties": {
+        "value": {"type": "number"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "central": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "title", "phase", "phase_label", "authorization_status", "authorization_status_label", "vote_rule_label", "lifecycle_label", "seats", "votes", "vote_summary_labels", "procedural_legitimacy", "can_convene", "can_resolve", "can_shelve", "can_bypass"],
+      "properties": {
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "phase": {"enum": ["unavailable", "idle", "proposed", "lobbying", "convened", "passed", "rejected", "shelved", "bypassed"]},
+        "phase_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "authorization_status": {"enum": ["locked", "council", "bypass", "planned"]},
+        "authorization_status_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "vote_rule_label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "lifecycle_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "seats": {"type": "array", "items": {"$ref": "#/$defs/seat"}},
+        "votes": {"type": "array", "items": {"$ref": "#/$defs/vote"}},
+        "vote_summary_labels": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 160}},
+        "procedural_legitimacy": {"$ref": "#/$defs/proceduralLegitimacy"},
+        "can_convene": {"type": "boolean"},
+        "can_resolve": {"type": "boolean"},
+        "can_shelve": {"type": "boolean"},
+        "can_bypass": {"type": "boolean"}
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region", "region_label"],
+      "properties": {
+        "region": {"type": "string", "minLength": 1, "maxLength": 40},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "region", "region_label", "amount", "legal", "authorized", "base_cost", "assisted_cost", "effective_cost", "assistance_status", "assistance_status_label", "can_start_local", "can_queue", "blocked_message"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "region": {"type": "string", "minLength": 1, "maxLength": 40},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1},
+        "legal": {"type": "boolean"},
+        "authorized": {"type": "boolean"},
+        "base_cost": {"type": "number", "minimum": 0},
+        "assisted_cost": {"type": "number", "minimum": 0},
+        "effective_cost": {"type": "number", "minimum": 0},
+        "assistance_status": {"enum": ["none", "available", "pending", "matched", "unavailable"]},
+        "assistance_status_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "can_start_local": {"type": "boolean"},
+        "can_queue": {"type": "boolean"},
+        "blocked_message": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "title", "group_label", "implementation_status", "implementation_status_label", "required_policy_id", "policy_gate_status", "policy_gate_status_label", "local_assistance_mode", "local_assistance_mode_label", "modifier_channel", "modifier_label", "enabled", "regions", "amount_options", "quotes"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "group_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "implementation_status": {"enum": ["active", "planned"]},
+        "implementation_status_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "required_policy_id": {"$ref": "#/$defs/nullableString"},
+        "policy_gate_status": {"enum": ["not_required", "locked", "authorized", "planned"]},
+        "policy_gate_status_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "local_assistance_mode": {"enum": ["optional", "none", "planned"]},
+        "local_assistance_mode_label": {"type": "string", "minLength": 1, "maxLength": 160},
+        "modifier_channel": {"$ref": "#/$defs/nullableString"},
+        "modifier_label": {"$ref": "#/$defs/nullableString"},
+        "enabled": {"type": "boolean"},
+        "regions": {"type": "array", "items": {"$ref": "#/$defs/region"}},
+        "amount_options": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+        "quotes": {"type": "array", "items": {"$ref": "#/$defs/quote"}}
+      }
+    },
+    "local": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "phase_label", "action_id", "action_title", "target_region", "target_region_label", "amount", "office_label", "holder_name", "present", "stance_label", "concerns", "talks_used", "talks_limit", "talks_remaining", "hardened", "modifier_channel", "modifier_label", "base_cost", "assisted_cost", "cooperation_matches", "can_talk", "can_request", "can_abandon"],
+      "properties": {
+        "phase": {"enum": ["unavailable", "idle", "pending", "consulting", "endorsed", "refused"]},
+        "phase_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "action_id": {"$ref": "#/$defs/nullableString"},
+        "action_title": {"$ref": "#/$defs/nullableString"},
+        "target_region": {"$ref": "#/$defs/nullableString"},
+        "target_region_label": {"$ref": "#/$defs/nullableString"},
+        "amount": {"$ref": "#/$defs/nullableInteger"},
+        "office_label": {"$ref": "#/$defs/nullableString"},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "present": {"type": "boolean"},
+        "stance_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "concerns": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+        "talks_used": {"type": "integer", "minimum": 0},
+        "talks_limit": {"type": "integer", "minimum": 0},
+        "talks_remaining": {"type": "integer", "minimum": 0},
+        "hardened": {"type": "boolean"},
+        "modifier_channel": {"$ref": "#/$defs/nullableString"},
+        "modifier_label": {"$ref": "#/$defs/nullableString"},
+        "base_cost": {"$ref": "#/$defs/nullableNumber"},
+        "assisted_cost": {"$ref": "#/$defs/nullableNumber"},
+        "cooperation_matches": {"type": "boolean"},
+        "can_talk": {"type": "boolean"},
+        "can_request": {"type": "boolean"},
+        "can_abandon": {"type": "boolean"}
+      }
+    },
+    "turn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaker", "speaker_label", "text", "outcome_label", "concern_label", "fallback"],
+      "properties": {
+        "speaker": {"enum": ["player", "official"]},
+        "speaker_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "text": {"type": "string", "maxLength": 600},
+        "outcome_label": {"$ref": "#/$defs/nullableString"},
+        "concern_label": {"$ref": "#/$defs/nullableString"},
+        "fallback": {"type": "boolean"}
+      }
+    },
+    "centralThread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "policy_id", "policy_title", "office_label", "holder_name", "turns"],
+      "properties": {
+        "scope": {"const": "central"},
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "policy_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "turns": {"type": "array", "items": {"$ref": "#/$defs/turn"}}
+      }
+    },
+    "localThread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "action_id", "action_title", "operation_label", "office_label", "holder_name", "turns"],
+      "properties": {
+        "scope": {"const": "local"},
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "operation_label": {"type": "string", "minLength": 1, "maxLength": 200},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "#/$defs/nullableString"},
+        "turns": {"type": "array", "items": {"$ref": "#/$defs/turn"}}
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_kinds"],
+      "properties": {
+        "event_kinds": {"type": "array", "uniqueItems": true, "items": {"enum": ["deliberation_start_policy", "deliberation_talk_central", "deliberation_convene_central", "deliberation_resolve_vote", "deliberation_shelve_central", "deliberation_bypass_policy", "deliberation_start_local", "deliberation_talk_local", "deliberation_request_local", "deliberation_abandon_local", "deliberation_queue_operation"]}}
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "code", "message"],
+      "properties": {
+        "kind": {"enum": ["notice", "success", "warning", "error"]},
+        "code": {"type": "string", "minLength": 1, "maxLength": 80},
+        "message": {"type": "string", "maxLength": 320}
+      }
+    }
+  }
+}

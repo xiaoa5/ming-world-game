@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_court/v2/player_court_state.schema.json",
+  "title": "PlayerCourtStateV2",
+  "description": "Recursively allowlisted Court V2 read model with ticket history, personnel and official briefing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "player_revision",
+    "month",
+    "selected_capabilities",
+    "offices",
+    "conversations",
+    "ticket",
+    "ticket_history",
+    "personnel",
+    "briefing",
+    "feedback"
+  ],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schema_tag"},
+    "player_revision": {"type": "integer", "minimum": 0},
+    "month": {"type": "integer", "minimum": 0},
+    "selected_capabilities": {
+      "$ref": "../v1/player_court_state.schema.json#/$defs/selected_capabilities"
+    },
+    "offices": {
+      "$ref": "../v1/player_court_state.schema.json#/properties/offices"
+    },
+    "conversations": {
+      "$ref": "../v1/player_court_state.schema.json#/properties/conversations"
+    },
+    "ticket": {
+      "$ref": "../v1/player_court_state.schema.json#/properties/ticket"
+    },
+    "ticket_history": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {"$ref": "#/$defs/ticket_history_item"}
+    },
+    "personnel": {"$ref": "#/$defs/personnel"},
+    "briefing": {"$ref": "#/$defs/briefing"},
+    "feedback": {
+      "$ref": "../v1/player_court_state.schema.json#/properties/feedback"
+    }
+  },
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_court_state"},
+        "version": {"const": 2}
+      }
+    },
+    "nullable_id": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1, "maxLength": 160}
+      ]
+    },
+    "nullable_number": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "number"}
+      ]
+    },
+    "ticket_history_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ticket_id",
+        "status",
+        "created_month",
+        "title",
+        "selected_proposal_index",
+        "closed_month",
+        "replacement_ticket_id"
+      ],
+      "properties": {
+        "ticket_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "status": {"enum": ["queued", "rejected", "shelved", "stale"]},
+        "created_month": {"type": "integer", "minimum": 0},
+        "title": {"type": "string", "minLength": 1, "maxLength": 240},
+        "selected_proposal_index": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "integer", "minimum": 0, "maximum": 2}
+          ]
+        },
+        "closed_month": {"type": "integer", "minimum": 0},
+        "replacement_ticket_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "competence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["military", "administration", "fiscal", "logistics"],
+      "properties": {
+        "military": {"$ref": "#/$defs/nullable_number"},
+        "administration": {"$ref": "#/$defs/nullable_number"},
+        "fiscal": {"$ref": "#/$defs/nullable_number"},
+        "logistics": {"$ref": "#/$defs/nullable_number"}
+      }
+    },
+    "person_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_id",
+        "name",
+        "current_office",
+        "location",
+        "status",
+        "loyalty",
+        "ability",
+        "competence"
+      ],
+      "properties": {
+        "character_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "name": {"type": "string", "minLength": 1, "maxLength": 120},
+        "current_office": {"$ref": "#/$defs/nullable_id"},
+        "location": {"type": "string", "maxLength": 160},
+        "status": {"type": "string", "minLength": 1, "maxLength": 40},
+        "loyalty": {"$ref": "#/$defs/nullable_number"},
+        "ability": {"$ref": "#/$defs/nullable_number"},
+        "competence": {"$ref": "#/$defs/competence"}
+      }
+    },
+    "personnel_blocker": {
+      "enum": [
+        "unknown_personnel_action",
+        "unknown_office",
+        "character_required",
+        "unknown_character",
+        "non_ming_character",
+        "inactive_character",
+        "uncontrolled_location",
+        "already_holds_target",
+        "office_occupied",
+        "unexpected_character",
+        "unexpected_office",
+        "office_vacant",
+        "recall_not_required"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_id",
+        "name",
+        "current_office",
+        "location",
+        "status",
+        "loyalty",
+        "ability",
+        "competence",
+        "eligible",
+        "blockers",
+        "transfer_warning"
+      ],
+      "properties": {
+        "character_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "name": {"type": "string", "minLength": 1, "maxLength": 120},
+        "current_office": {"$ref": "#/$defs/nullable_id"},
+        "location": {"type": "string", "maxLength": 160},
+        "status": {"type": "string", "minLength": 1, "maxLength": 40},
+        "loyalty": {"$ref": "#/$defs/nullable_number"},
+        "ability": {"$ref": "#/$defs/nullable_number"},
+        "competence": {"$ref": "#/$defs/competence"},
+        "eligible": {"type": "boolean"},
+        "blockers": {
+          "type": "array",
+          "maxItems": 13,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/personnel_blocker"}
+        },
+        "transfer_warning": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "minLength": 1, "maxLength": 240}
+          ]
+        }
+      }
+    },
+    "empty_structured_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 0
+    },
+    "pending_order": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queue_id",
+        "action_id",
+        "label",
+        "canonical_command",
+        "structured_payload",
+        "validation_status",
+        "validation_message",
+        "estimated_cost"
+      ],
+      "properties": {
+        "queue_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_id": {
+          "enum": ["appoint_office", "dismiss_office", "recall_person"]
+        },
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "canonical_command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "structured_payload": {"$ref": "#/$defs/empty_structured_payload"},
+        "validation_status": {"const": "valid"},
+        "validation_message": {"type": "string", "maxLength": 320},
+        "estimated_cost": {"type": "number"}
+      }
+    },
+    "personnel_capability_blocker": {
+      "enum": [
+        "office_not_selected",
+        "unknown_office",
+        "active_campaign",
+        "game_over"
+      ]
+    },
+    "personnel_capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["can_appoint", "can_dismiss", "can_recall", "blockers"],
+      "properties": {
+        "can_appoint": {"type": "boolean"},
+        "can_dismiss": {"type": "boolean"},
+        "can_recall": {"type": "boolean"},
+        "blockers": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/personnel_capability_blocker"}
+        }
+      }
+    },
+    "personnel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selected_office_id",
+        "selected_office_status",
+        "current_holder",
+        "candidates",
+        "pending_orders",
+        "capabilities"
+      ],
+      "properties": {
+        "selected_office_id": {"$ref": "#/$defs/nullable_id"},
+        "selected_office_status": {"enum": ["unknown", "occupied", "vacant"]},
+        "current_holder": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/person_card"}
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {"$ref": "#/$defs/candidate"}
+        },
+        "pending_orders": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {"$ref": "#/$defs/pending_order"}
+        },
+        "capabilities": {"$ref": "#/$defs/personnel_capabilities"}
+      }
+    },
+    "army_measure": {
+      "oneOf": [
+        {"type": "number"},
+        {"enum": ["low", "medium", "high"]}
+      ]
+    },
+    "own_army": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "army_id",
+        "name",
+        "location",
+        "status",
+        "manpower",
+        "supply",
+        "morale",
+        "confidence"
+      ],
+      "properties": {
+        "army_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "name": {"type": "string", "minLength": 1, "maxLength": 160},
+        "location": {"type": "string", "maxLength": 160},
+        "status": {"type": "string", "maxLength": 40},
+        "manpower": {"$ref": "#/$defs/army_measure"},
+        "supply": {"$ref": "#/$defs/army_measure"},
+        "morale": {"$ref": "#/$defs/army_measure"},
+        "confidence": {"enum": ["exact", "reported"]}
+      }
+    },
+    "fact_kind": {
+      "enum": [
+        "battle_result",
+        "region_control_changed",
+        "enemy_main_neutralized",
+        "enemy_homeland_captured",
+        "enemy_capital_captured",
+        "ming_capital_lost",
+        "ming_capital_recaptured",
+        "major_campaign_resolved"
+      ]
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fact_id",
+        "month",
+        "kind",
+        "title",
+        "summary",
+        "importance",
+        "channel",
+        "confidence",
+        "region_id",
+        "army_ids",
+        "character_ids",
+        "source_refs"
+      ],
+      "properties": {
+        "fact_id": {"type": "string", "minLength": 1, "maxLength": 320},
+        "month": {"type": "integer", "minimum": 0},
+        "kind": {"$ref": "#/$defs/fact_kind"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 240},
+        "summary": {"type": "string", "minLength": 1, "maxLength": 1200},
+        "importance": {"enum": ["major", "normal"]},
+        "channel": {
+          "enum": [
+            "direct_experience",
+            "office_dispatch",
+            "court_bulletin",
+            "local_report"
+          ]
+        },
+        "confidence": {"enum": ["exact", "reported", "stale"]},
+        "region_id": {"$ref": "#/$defs/nullable_id"},
+        "army_ids": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 160}
+        },
+        "character_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 160}
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 320}
+        }
+      }
+    },
+    "briefing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selected_office_id", "own_army", "facts", "limitations"],
+      "properties": {
+        "selected_office_id": {"$ref": "#/$defs/nullable_id"},
+        "own_army": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/own_army"}
+          ]
+        },
+        "facts": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {"$ref": "#/$defs/fact"}
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 600}
+        }
+      }
+    }
+  }
+}

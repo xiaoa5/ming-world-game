@@ -1,0 +1,1069 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_ui/v1/player_state.schema.json",
+  "title": "PlayerStateV1",
+  "description": "Recursively allowlisted, JSON-safe player read model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "revision",
+    "run",
+    "calendar",
+    "resources",
+    "alerts",
+    "map",
+    "commands",
+    "queue",
+    "receipt",
+    "campaign",
+    "history",
+    "chapter",
+    "outcome",
+    "feedback",
+    "capabilities"
+  ],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schema_tag"},
+    "revision": {"type": "integer", "minimum": 0},
+    "run": {"$ref": "#/$defs/run"},
+    "calendar": {"$ref": "#/$defs/calendar"},
+    "resources": {"$ref": "#/$defs/resources"},
+    "alerts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/alert"}
+    },
+    "map": {"$ref": "#/$defs/map"},
+    "commands": {"$ref": "#/$defs/commands"},
+    "queue": {"$ref": "#/$defs/queue"},
+    "receipt": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/receipt"}
+      ]
+    },
+    "campaign": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/campaign"}
+      ]
+    },
+    "history": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/history_item"}
+    },
+    "chapter": {"$ref": "#/$defs/chapter"},
+    "outcome": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/outcome"}
+      ]
+    },
+    "feedback": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/feedback"}
+      ]
+    },
+    "capabilities": {"$ref": "#/$defs/capabilities"}
+  },
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_state"},
+        "version": {"const": 1}
+      }
+    },
+    "number_or_band": {
+      "type": ["number", "string", "null"]
+    },
+    "account_amount": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"}
+      }
+    },
+    "blocker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"}
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "profile_version",
+        "profile_label",
+        "scenario_id",
+        "scenario_label",
+        "seed",
+        "view_mode"
+      ],
+      "properties": {
+        "profile_id": {"type": "string"},
+        "profile_version": {"type": "integer", "minimum": 1},
+        "profile_label": {"type": "string"},
+        "scenario_id": {"type": "string"},
+        "scenario_label": {"type": "string"},
+        "seed": {"type": "integer"},
+        "view_mode": {"enum": ["player_truth", "player_fog"]}
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "month",
+        "date_label",
+        "chapter_id",
+        "chapter_target_month",
+        "chapter_progress",
+        "chapter_status"
+      ],
+      "properties": {
+        "month": {"type": "integer", "minimum": 0},
+        "date_label": {"type": "string"},
+        "chapter_id": {"type": "string"},
+        "chapter_target_month": {"type": "integer", "minimum": 1},
+        "chapter_progress": {"type": "number", "minimum": 0, "maximum": 1},
+        "chapter_status": {"enum": ["active", "completed", "failed"]}
+      }
+    },
+    "central_dushi_budget_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["monthly_due", "actual_paid", "arrears"],
+      "properties": {
+        "monthly_due": {"$ref": "#/$defs/account_amount"},
+        "actual_paid": {"$ref": "#/$defs/account_amount"},
+        "arrears": {"$ref": "#/$defs/account_amount"}
+      }
+    },
+    "liao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pressure",
+        "arrears",
+        "mutiny",
+        "accounting_relationship",
+        "central_dushi_budget_claim",
+        "frontier_army_operational_arrears"
+      ],
+      "properties": {
+        "pressure": {"$ref": "#/$defs/number_or_band"},
+        "arrears": {"$ref": "#/$defs/account_amount"},
+        "mutiny": {"type": "boolean"},
+        "accounting_relationship": {"const": "linked_non_additive_views"},
+        "central_dushi_budget_claim": {
+          "$ref": "#/$defs/central_dushi_budget_claim"
+        },
+        "frontier_army_operational_arrears": {
+          "$ref": "#/$defs/account_amount"
+        }
+      }
+    },
+    "consensus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["orthodoxy", "reform", "eunuch_tolerance"],
+      "properties": {
+        "orthodoxy": {"$ref": "#/$defs/number_or_band"},
+        "reform": {"$ref": "#/$defs/number_or_band"},
+        "eunuch_tolerance": {"$ref": "#/$defs/number_or_band"}
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treasury", "liao", "consensus"],
+      "properties": {
+        "treasury": {"$ref": "#/$defs/number_or_band"},
+        "liao": {"$ref": "#/$defs/liao"},
+        "consensus": {"$ref": "#/$defs/consensus"}
+      }
+    },
+    "alert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "label", "severity"],
+      "properties": {
+        "code": {"type": "string"},
+        "label": {"type": "string"},
+        "severity": {"type": "string"}
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "controller_id",
+        "mode",
+        "neighbors",
+        "unrest_band",
+        "rebel_band",
+        "misery_band",
+        "devastation_band",
+        "garrison_manpower"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "controller_id": {"type": "string"},
+        "mode": {"type": "string"},
+        "neighbors": {"type": "array", "items": {"type": "string"}},
+        "unrest_band": {"type": "string"},
+        "rebel_band": {"type": "string"},
+        "misery_band": {"type": "string"},
+        "devastation_band": {"type": "string"},
+        "garrison_manpower": {"$ref": "#/$defs/number_or_band"},
+        "transport_cut_status": {"enum": ["available", "exhausted"]},
+        "transport_cut_remaining_uses": {"enum": [0, 1]},
+        "transport_cut_remaining_savings": {"enum": [0.0, 30.0]},
+        "transport_cut_irreversible": {"const": true},
+        "transport_cut_message": {"type": "string", "minLength": 1, "maxLength": 320}
+      }
+    },
+    "army": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "power_id",
+        "relation_to_player",
+        "commandable",
+        "location",
+        "status",
+        "manpower",
+        "morale",
+        "supply",
+        "training",
+        "equipment"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "power_id": {"type": "string"},
+        "relation_to_player": {"type": "string"},
+        "commandable": {"type": "boolean"},
+        "location": {"type": "string"},
+        "status": {"type": "string"},
+        "manpower": {"$ref": "#/$defs/number_or_band"},
+        "morale": {"$ref": "#/$defs/number_or_band"},
+        "supply": {"$ref": "#/$defs/number_or_band"},
+        "training": {"$ref": "#/$defs/number_or_band"},
+        "equipment": {"$ref": "#/$defs/number_or_band"},
+        "enabled": {"type": "boolean"},
+        "blocked_code": {"type": "string"},
+        "blocked_message": {"type": "string"},
+        "governance_surface": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["enabled"],
+            "properties": {"enabled": {"const": false}}
+          },
+          "then": {
+            "required": ["blocked_code", "blocked_message", "governance_surface"],
+            "properties": {
+              "commandable": {"const": false},
+              "blocked_code": {"const": "delegated_command_active"},
+              "blocked_message": {"type": "string", "minLength": 1, "maxLength": 320},
+              "governance_surface": {"const": "delegation"}
+            }
+          }
+        }
+      ]
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regions", "armies"],
+      "properties": {
+        "regions": {"type": "array", "items": {"$ref": "#/$defs/region"}},
+        "armies": {"type": "array", "items": {"$ref": "#/$defs/army"}}
+      }
+    },
+    "attack_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["army_id", "label"],
+      "properties": {
+        "army_id": {"type": "string"},
+        "label": {"type": "string"}
+      }
+    },
+    "transport_source_balance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "remaining_uses", "remaining_savings"],
+      "properties": {
+        "status": {"enum": ["available", "exhausted"]},
+        "remaining_uses": {"enum": [0, 1]},
+        "remaining_savings": {"enum": [0.0, 30.0]}
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "status": {"const": "available"},
+            "remaining_uses": {"const": 1},
+            "remaining_savings": {"const": 30.0}
+          }
+        },
+        {
+          "properties": {
+            "status": {"const": "exhausted"},
+            "remaining_uses": {"const": 0},
+            "remaining_savings": {"const": 0.0}
+          }
+        }
+      ]
+    },
+    "transport_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "remaining_uses",
+        "remaining_savings",
+        "irreversible",
+        "message"
+      ],
+      "properties": {
+        "status": {"enum": ["available", "exhausted"]},
+        "remaining_uses": {"enum": [0, 1]},
+        "remaining_savings": {"enum": [0.0, 30.0]},
+        "irreversible": {"const": true},
+        "message": {"type": "string", "minLength": 1, "maxLength": 320}
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "status": {"const": "available"},
+            "remaining_uses": {"const": 1},
+            "remaining_savings": {"const": 30.0}
+          }
+        },
+        {
+          "properties": {
+            "status": {"const": "exhausted"},
+            "remaining_uses": {"const": 0},
+            "remaining_savings": {"const": 0.0}
+          }
+        }
+      ]
+    },
+    "dynamic_region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region_id",
+        "label",
+        "control_status",
+        "unrest_band",
+        "misery_band",
+        "suggested_max_amount"
+      ],
+      "properties": {
+        "region_id": {"type": "string"},
+        "label": {"type": "string"},
+        "control_status": {"type": "string"},
+        "unrest_band": {"type": "string"},
+        "misery_band": {"type": "string"},
+        "suggested_max_amount": {"type": "integer"},
+        "enabled": {"type": "boolean"},
+        "blocked_code": {"type": "string"},
+        "blocked_message": {"type": "string"},
+        "governance_surface": {"type": "string"},
+        "transport_source": {"$ref": "#/$defs/transport_source"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["enabled"],
+            "properties": {"enabled": {"const": false}}
+          },
+          "then": {
+            "oneOf": [
+              {
+                "required": ["blocked_code", "blocked_message", "governance_surface"],
+                "properties": {
+                  "blocked_code": {"const": "delegated_command_active"},
+                  "blocked_message": {"type": "string", "minLength": 1, "maxLength": 320},
+                  "governance_surface": {"const": "delegation"}
+                }
+              },
+              {
+                "required": [
+                  "blocked_code",
+                  "blocked_message",
+                  "governance_surface",
+                  "transport_source"
+                ],
+                "properties": {
+                  "blocked_code": {"const": "transport_source_exhausted"},
+                  "blocked_message": {"type": "string", "minLength": 1, "maxLength": 320},
+                  "governance_surface": {"const": "transport_source"},
+                  "transport_source": {
+                    "properties": {"status": {"const": "exhausted"}}
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "dynamic_army": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "army_id",
+        "label",
+        "location",
+        "status",
+        "reachable_regions",
+        "attack_targets",
+        "suggested_max_amount"
+      ],
+      "properties": {
+        "army_id": {"type": "string"},
+        "label": {"type": "string"},
+        "location": {"type": "string"},
+        "status": {"type": "string"},
+        "reachable_regions": {"type": "array", "items": {"type": "string"}},
+        "attack_targets": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/attack_target"}
+        },
+        "suggested_max_amount": {"type": "integer"},
+        "enabled": {"type": "boolean"},
+        "blocked_code": {"type": "string"},
+        "blocked_message": {"type": "string"},
+        "governance_surface": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["enabled"],
+            "properties": {"enabled": {"const": false}}
+          },
+          "then": {
+            "required": ["blocked_code", "blocked_message", "governance_surface"],
+            "properties": {
+              "blocked_code": {"const": "delegated_command_active"},
+              "blocked_message": {"type": "string", "minLength": 1, "maxLength": 320},
+              "governance_surface": {"const": "delegation"}
+            }
+          }
+        }
+      ]
+    },
+    "dynamic_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "label",
+        "category",
+        "field_requirements",
+        "regions",
+        "armies",
+        "suggested_max_amount",
+        "amount_options"
+      ],
+      "properties": {
+        "action_id": {"type": "string"},
+        "label": {"type": "string"},
+        "category": {"type": "string"},
+        "effect_hint": {"type": ["string", "null"]},
+        "field_requirements": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["region", "army", "target", "amount"]}
+        },
+        "regions": {"type": "array", "items": {"$ref": "#/$defs/dynamic_region"}},
+        "armies": {"type": "array", "items": {"$ref": "#/$defs/dynamic_army"}},
+        "suggested_max_amount": {"type": "integer"},
+        "amount_options": {"type": "array", "items": {"type": "integer"}}
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actions", "source"],
+      "properties": {
+        "actions": {"type": "array", "items": {"$ref": "#/$defs/dynamic_action"}},
+        "source": {"type": "string"}
+      }
+    },
+    "structured_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region": {"type": "string"},
+        "army": {"type": "string"},
+        "target": {"type": "string"},
+        "amount": {"type": "integer"}
+      }
+    },
+    "liaodong_effect_forecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "route",
+        "applicable",
+        "reason",
+        "requested",
+        "treasury_spend",
+        "refund",
+        "efficiency",
+        "central_claim_reduction",
+        "frontier_arrears_reduction",
+        "non_claim_spend",
+        "efficiency_loss",
+        "supply_added",
+        "explanation"
+      ],
+      "properties": {
+        "status": {"const": "snapshot_estimated"},
+        "route": {"enum": ["dushi_budget", "direct_frontier"]},
+        "applicable": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "requested": {"$ref": "#/$defs/account_amount"},
+        "treasury_spend": {"$ref": "#/$defs/account_amount"},
+        "refund": {"$ref": "#/$defs/account_amount"},
+        "efficiency": {"$ref": "#/$defs/account_amount"},
+        "central_claim_reduction": {"$ref": "#/$defs/account_amount"},
+        "frontier_arrears_reduction": {"$ref": "#/$defs/account_amount"},
+        "non_claim_spend": {"$ref": "#/$defs/account_amount"},
+        "efficiency_loss": {"$ref": "#/$defs/account_amount"},
+        "supply_added": {"$ref": "#/$defs/account_amount"},
+        "explanation": {"type": "string"}
+      }
+    },
+    "queue_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queue_id",
+        "action_id",
+        "label",
+        "canonical_command",
+        "structured_payload",
+        "validation_status",
+        "validation_message",
+        "estimated_cost"
+      ],
+      "properties": {
+        "queue_id": {"type": "string"},
+        "action_id": {"type": "string"},
+        "label": {"type": "string"},
+        "canonical_command": {"type": "string"},
+        "structured_payload": {"$ref": "#/$defs/structured_payload"},
+        "validation_status": {"type": "string"},
+        "validation_message": {"type": "string"},
+        "estimated_cost": {"type": "number"},
+        "effect_forecast": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/liaodong_effect_forecast"}
+          ]
+        }
+      }
+    },
+    "queue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "estimated_total_cost", "blockers"],
+      "properties": {
+        "items": {"type": "array", "items": {"$ref": "#/$defs/queue_item"}},
+        "estimated_total_cost": {"type": "number"},
+        "blockers": {"type": "array", "items": {"$ref": "#/$defs/blocker"}}
+      }
+    },
+    "public_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "title", "kind", "month", "summary"],
+      "properties": {
+        "event_id": {"type": "string"},
+        "title": {"type": "string"},
+        "kind": {"type": "string"},
+        "month": {"type": "integer"},
+        "summary": {"type": "string"}
+      }
+    },
+    "public_edict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "command", "source", "issued_month", "executed_month"],
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "command": {"type": "string"},
+        "source": {"type": "string"},
+        "issued_month": {"type": "integer"},
+        "executed_month": {"type": "integer"}
+      }
+    },
+    "public_message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "source", "recipient", "subject", "delivered_month"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "source": {"type": "string"},
+        "recipient": {"type": "string"},
+        "subject": {"type": "string"},
+        "delivered_month": {"type": "integer"}
+      }
+    },
+    "transport_receipt_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "record_version"],
+      "properties": {
+        "kind": {"const": "regional_transport_source_consumption"},
+        "record_version": {"const": 1}
+      }
+    },
+    "transport_cut_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transaction_id",
+        "region",
+        "month",
+        "status",
+        "reason_code",
+        "source_before",
+        "source_consumed",
+        "source_after",
+        "treasury_before",
+        "treasury_gain",
+        "treasury_after",
+        "misery_before",
+        "misery_delta",
+        "misery_after",
+        "unrest_before",
+        "unrest_delta",
+        "unrest_after",
+        "factor",
+        "provenance"
+      ],
+      "properties": {
+        "transaction_id": {"type": "string", "minLength": 1},
+        "region": {"type": "string", "minLength": 1},
+        "month": {"type": "integer", "minimum": 0},
+        "status": {"const": "succeeded"},
+        "reason_code": {"const": "ok"},
+        "source_before": {"$ref": "#/$defs/transport_source_balance"},
+        "source_consumed": {"const": true},
+        "source_after": {"$ref": "#/$defs/transport_source_balance"},
+        "treasury_before": {"type": "number"},
+        "treasury_gain": {"const": 30.0},
+        "treasury_after": {"type": "number"},
+        "misery_before": {"type": "number"},
+        "misery_delta": {"type": "number", "minimum": 0},
+        "misery_after": {"type": "number"},
+        "unrest_before": {"type": "number"},
+        "unrest_delta": {"type": "number", "minimum": 0},
+        "unrest_after": {"type": "number"},
+        "factor": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "provenance": {"$ref": "#/$defs/transport_receipt_provenance"}
+      }
+    },
+    "month_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_month",
+        "commands_submitted",
+        "confirmations",
+        "fired_cards",
+        "fired_events",
+        "spent",
+        "executed_edicts",
+        "delivered_messages",
+        "month_after",
+        "active_campaign",
+        "error"
+      ],
+      "properties": {
+        "execution_month": {"type": "integer"},
+        "commands_submitted": {"type": "array", "items": {"type": "string"}},
+        "confirmations": {"type": "array", "items": {"type": "string"}},
+        "fired_cards": {"type": "array", "items": {"type": "string"}},
+        "fired_events": {"type": "array", "items": {"$ref": "#/$defs/public_event"}},
+        "spent": {"type": "number"},
+        "executed_edicts": {"type": "array", "items": {"$ref": "#/$defs/public_edict"}},
+        "delivered_messages": {"type": "array", "items": {"$ref": "#/$defs/public_message"}},
+        "transport_cuts": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/transport_cut_receipt"}
+        },
+        "month_after": {"type": "integer"},
+        "active_campaign": {"type": "boolean"},
+        "error": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/error"}
+          ]
+        }
+      }
+    },
+    "battle_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "summary"],
+      "properties": {
+        "outcome": {"type": "string"},
+        "summary": {"type": "string"}
+      }
+    },
+    "campaign_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "choice_id",
+        "execution_month",
+        "month_after",
+        "status",
+        "resolved",
+        "active_campaign",
+        "battle",
+        "error"
+      ],
+      "properties": {
+        "choice_id": {"type": "string"},
+        "choice_label": {"type": "string"},
+        "execution_month": {"type": "integer"},
+        "month_after": {"type": "integer"},
+        "status": {"type": "string"},
+        "resolved": {"type": "boolean"},
+        "active_campaign": {"type": "boolean"},
+        "battle": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/battle_result"}
+          ]
+        },
+        "error": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/error"}
+          ]
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["month", "campaign"],
+      "properties": {
+        "month": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/month_receipt"}
+          ]
+        },
+        "campaign": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/campaign_receipt"}
+          ]
+        }
+      }
+    },
+    "campaign_option_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "effect"],
+      "properties": {
+        "subject": {"type": "string"},
+        "effect": {"type": "string"}
+      }
+    },
+    "campaign_option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "summary", "historical", "battle", "receipt"],
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "summary": {"type": "string"},
+        "historical": {"type": "boolean"},
+        "battle": {"type": "boolean"},
+        "receipt": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/campaign_option_receipt"}
+        }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "campaign_id",
+        "title",
+        "month",
+        "month_end",
+        "day",
+        "total_days",
+        "pending_kind",
+        "prompt",
+        "options"
+      ],
+      "properties": {
+        "campaign_id": {"type": "string"},
+        "title": {"type": "string"},
+        "month": {"type": "integer"},
+        "month_end": {"type": "integer"},
+        "day": {"type": "integer"},
+        "total_days": {"type": "integer"},
+        "pending_kind": {"type": "string"},
+        "prompt": {"type": "string"},
+        "options": {"type": "array", "items": {"$ref": "#/$defs/campaign_option"}}
+      }
+    },
+    "month_history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "execution_month",
+        "month_after",
+        "commands",
+        "confirmations",
+        "fired_cards",
+        "spent",
+        "executed_edict_count",
+        "delivered_message_count"
+      ],
+      "properties": {
+        "kind": {"const": "month"},
+        "execution_month": {"type": "integer"},
+        "month_after": {"type": "integer"},
+        "commands": {"type": "array", "items": {"type": "string"}},
+        "confirmations": {"type": "array", "items": {"type": "string"}},
+        "fired_cards": {"type": "array", "items": {"type": "string"}},
+        "spent": {"type": "number"},
+        "executed_edict_count": {"type": "integer"},
+        "delivered_message_count": {"type": "integer"}
+      }
+    },
+    "campaign_history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "execution_month",
+        "month_after",
+        "choice_id",
+        "status",
+        "resolved"
+      ],
+      "properties": {
+        "kind": {"const": "campaign"},
+        "execution_month": {"type": "integer"},
+        "month_after": {"type": "integer"},
+        "choice_id": {"type": "string"},
+        "choice_label": {"type": "string"},
+        "status": {"type": "string"},
+        "resolved": {"type": "boolean"}
+      }
+    },
+    "history_item": {
+      "oneOf": [
+        {"$ref": "#/$defs/month_history"},
+        {"$ref": "#/$defs/campaign_history"}
+      ]
+    },
+    "game_over_partial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {"type": ["string", "null"]},
+        "survival_months": {"$ref": "#/$defs/number_or_band"},
+        "reason": {"type": ["string", "null"]},
+        "capital": {"type": ["string", "null"]},
+        "capital_held": {"type": "boolean"},
+        "treasury": {"$ref": "#/$defs/number_or_band"},
+        "houjin_occupied": {"$ref": "#/$defs/number_or_band"},
+        "ming_manpower": {"$ref": "#/$defs/number_or_band"},
+        "rebel_peak": {"$ref": "#/$defs/number_or_band"},
+        "dushi_arrears": {"$ref": "#/$defs/number_or_band"},
+        "zonglu_arrears": {"$ref": "#/$defs/number_or_band"},
+        "frontier_mutiny": {"type": "boolean"},
+        "leader": {"type": ["string", "null"]}
+      }
+    },
+    "chapter_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapter_id",
+        "status",
+        "month_reached",
+        "capital",
+        "capital_held",
+        "leader",
+        "treasury",
+        "liao_pressure",
+        "dushi_arrears",
+        "accounting_relationship",
+        "central_dushi_budget_claim",
+        "frontier_army_operational_arrears",
+        "zonglu_arrears",
+        "rebel_peak",
+        "houjin_occupied",
+        "ming_manpower",
+        "frontier_mutiny",
+        "campaign_count",
+        "campaign_titles",
+        "major_outcome_label",
+        "continue_available",
+        "game_over"
+      ],
+      "properties": {
+        "chapter_id": {"type": "string"},
+        "status": {"enum": ["active", "completed", "failed"]},
+        "month_reached": {"type": "integer"},
+        "capital": {"type": "string"},
+        "capital_held": {"type": "boolean"},
+        "leader": {"type": "string"},
+        "treasury": {"$ref": "#/$defs/number_or_band"},
+        "liao_pressure": {"$ref": "#/$defs/number_or_band"},
+        "dushi_arrears": {"$ref": "#/$defs/number_or_band"},
+        "accounting_relationship": {"const": "linked_non_additive_views"},
+        "central_dushi_budget_claim": {
+          "$ref": "#/$defs/central_dushi_budget_claim"
+        },
+        "frontier_army_operational_arrears": {
+          "$ref": "#/$defs/account_amount"
+        },
+        "zonglu_arrears": {"$ref": "#/$defs/number_or_band"},
+        "rebel_peak": {"$ref": "#/$defs/number_or_band"},
+        "houjin_occupied": {"type": "integer"},
+        "ming_manpower": {"$ref": "#/$defs/number_or_band"},
+        "frontier_mutiny": {"type": "boolean"},
+        "campaign_count": {"type": "integer"},
+        "campaign_titles": {"type": "array", "items": {"type": "string"}},
+        "major_outcome_label": {"type": "string"},
+        "continue_available": {"type": "boolean"},
+        "game_over": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/game_over_partial"}
+          ]
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "title",
+        "subtitle",
+        "target_month",
+        "goal_text",
+        "status",
+        "summary"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "version": {"type": "integer", "minimum": 1},
+        "title": {"type": "string"},
+        "subtitle": {"type": "string"},
+        "target_month": {"type": "integer", "minimum": 1},
+        "goal_text": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["active", "completed", "failed"]},
+        "summary": {"$ref": "#/$defs/chapter_summary"}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "survival_months",
+        "reason",
+        "capital",
+        "capital_held",
+        "treasury",
+        "houjin_occupied",
+        "ming_manpower",
+        "rebel_peak",
+        "dushi_arrears",
+        "zonglu_arrears",
+        "frontier_mutiny",
+        "leader"
+      ],
+      "properties": {
+        "outcome": {"type": ["string", "null"]},
+        "survival_months": {"$ref": "#/$defs/number_or_band"},
+        "reason": {"type": ["string", "null"]},
+        "capital": {"type": ["string", "null"]},
+        "capital_held": {"type": "boolean"},
+        "treasury": {"$ref": "#/$defs/number_or_band"},
+        "houjin_occupied": {"$ref": "#/$defs/number_or_band"},
+        "ming_manpower": {"$ref": "#/$defs/number_or_band"},
+        "rebel_peak": {"$ref": "#/$defs/number_or_band"},
+        "dushi_arrears": {"$ref": "#/$defs/number_or_band"},
+        "zonglu_arrears": {"$ref": "#/$defs/number_or_band"},
+        "frontier_mutiny": {"type": "boolean"},
+        "leader": {"type": ["string", "null"]}
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "code", "message"],
+      "properties": {
+        "kind": {"type": "string"},
+        "code": {"type": "string"},
+        "message": {"type": "string"}
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_kinds", "execute_month", "campaign_choice", "new_game", "blockers"],
+      "properties": {
+        "event_kinds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "execute_month": {"type": "boolean"},
+        "campaign_choice": {"type": "boolean"},
+        "new_game": {"type": "boolean"},
+        "blockers": {"type": "array", "items": {"$ref": "#/$defs/blocker"}}
+      }
+    }
+  }
+}

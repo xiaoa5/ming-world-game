@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_deliberation/v1/player_deliberation_event_result.schema.json",
+  "title": "PlayerDeliberationEventResultV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "accepted",
+    "applied",
+    "duplicate",
+    "player_revision_before",
+    "player_revision_after",
+    "error_code",
+    "message",
+    "state",
+    "judgment",
+    "fallback",
+    "fallback_reason"
+  ],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schema_tag"},
+    "accepted": {"type": "boolean"},
+    "applied": {"type": "boolean"},
+    "duplicate": {"type": "boolean"},
+    "player_revision_before": {"type": "integer", "minimum": 0},
+    "player_revision_after": {"type": "integer", "minimum": 0},
+    "error_code": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1, "maxLength": 80}
+      ]
+    },
+    "message": {"type": "string", "maxLength": 320},
+    "state": {"$ref": "player_deliberation_state.schema.json"},
+    "judgment": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/judgment"}
+      ]
+    },
+    "fallback": {"type": "boolean"},
+    "fallback_reason": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1, "maxLength": 80}
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"fallback": {"const": true}}},
+      "then": {
+        "properties": {
+          "accepted": {"const": false},
+          "applied": {"const": true},
+          "judgment": {
+            "allOf": [
+              {"$ref": "#/$defs/judgment"},
+              {
+                "properties": {
+                  "outcome": {"const": "unmoved"},
+                  "concern_code": {"const": "insufficient_evidence"}
+                }
+              }
+            ]
+          },
+          "fallback_reason": {"type": "string", "minLength": 1, "maxLength": 80}
+        }
+      },
+      "else": {"properties": {"fallback_reason": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"duplicate": {"const": true}}},
+      "then": {
+        "properties": {
+          "accepted": {"const": false},
+          "applied": {"const": false},
+          "fallback": {"const": false},
+          "fallback_reason": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"accepted": {"const": true}}},
+      "then": {
+        "properties": {
+          "applied": {"const": true},
+          "duplicate": {"const": false},
+          "error_code": {"type": "null"},
+          "fallback": {"const": false},
+          "fallback_reason": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"applied": {"const": true}}},
+      "then": {
+        "properties": {
+          "duplicate": {"const": false},
+          "error_code": {"type": "null"}
+        }
+      },
+      "else": {
+        "properties": {
+          "accepted": {"const": false},
+          "fallback": {"const": false},
+          "fallback_reason": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "accepted": {"const": false},
+          "applied": {"const": true}
+        }
+      },
+      "then": {"properties": {"fallback": {"const": true}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "applied": {"const": false},
+          "duplicate": {"const": false}
+        }
+      },
+      "then": {
+        "properties": {
+          "error_code": {"type": "string", "minLength": 1, "maxLength": 80}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_deliberation_event_result"},
+        "version": {"const": 1}
+      }
+    },
+    "judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "outcome", "concern_code", "public_reason"],
+      "properties": {
+        "scope": {"enum": ["central", "local"]},
+        "outcome": {"enum": ["swayed", "unmoved", "offended"]},
+        "concern_code": {
+          "enum": [
+            "fiscal_capacity",
+            "administrative_feasibility",
+            "procedural_legitimacy",
+            "anti_corruption",
+            "orthodoxy",
+            "local_stability",
+            "staffing_capacity",
+            "local_unrest",
+            "elite_backlash",
+            "local_credit",
+            "implementation_cost",
+            "insufficient_evidence",
+            "personal_offense"
+          ]
+        },
+        "public_reason": {"type": "string", "minLength": 12, "maxLength": 180}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"scope": {"const": "central"}}},
+          "then": {
+            "properties": {
+              "concern_code": {
+                "enum": [
+                  "fiscal_capacity",
+                  "administrative_feasibility",
+                  "procedural_legitimacy",
+                  "anti_corruption",
+                  "orthodoxy",
+                  "local_stability",
+                  "insufficient_evidence",
+                  "personal_offense"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "concern_code": {
+                "enum": [
+                  "staffing_capacity",
+                  "local_unrest",
+                  "elite_backlash",
+                  "local_credit",
+                  "implementation_cost",
+                  "insufficient_evidence",
+                  "personal_offense"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

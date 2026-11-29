@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json",
+  "title": "PlayerDeliberationEventResultV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "accepted", "applied", "duplicate", "player_revision_before", "player_revision_after", "error_code", "message", "state", "judgment", "fallback", "fallback_reason", "staging_events"],
+  "properties": {
+    "schema": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/schemaTag"},
+    "accepted": {"type": "boolean"},
+    "applied": {"type": "boolean"},
+    "duplicate": {"type": "boolean"},
+    "player_revision_before": {"type": "integer", "minimum": 0},
+    "player_revision_after": {"type": "integer", "minimum": 0},
+    "error_code": {"type": ["string", "null"], "minLength": 1, "maxLength": 80},
+    "message": {"type": "string", "maxLength": 320},
+    "state": {"$ref": "player_deliberation_state.schema.json"},
+    "judgment": {"oneOf": [{"type": "null"}, {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/judgment"}]},
+    "fallback": {"type": "boolean"},
+    "fallback_reason": {"type": ["string", "null"], "maxLength": 80},
+    "staging_events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/centralEvent"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/officialJudgment"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/voteCast"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/policyOutcome"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/localOpened"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/localEndorsed"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/localRefused"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/localAbandoned"},
+          {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/operationQueued"}
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"duplicate": {"const": true}}},
+      "then": {"properties": {"accepted": {"const": false}, "applied": {"const": false}, "fallback": {"const": false}, "fallback_reason": {"type": "null"}, "staging_events": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"accepted": {"const": true}}},
+      "then": {"properties": {"applied": {"const": true}, "duplicate": {"const": false}, "error_code": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"applied": {"const": false}}},
+      "then": {"properties": {"accepted": {"const": false}, "fallback": {"const": false}, "fallback_reason": {"type": "null"}, "staging_events": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"applied": {"const": false}, "duplicate": {"const": false}}},
+      "then": {"properties": {"error_code": {"type": "string", "minLength": 1, "maxLength": 80}}}
+    },
+    {
+      "if": {"properties": {"accepted": {"const": false}, "applied": {"const": true}}},
+      "then": {"properties": {"fallback": {"const": true}, "error_code": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"fallback": {"const": true}}},
+      "then": {"properties": {"accepted": {"const": false}, "applied": {"const": true}, "duplicate": {"const": false}, "fallback_reason": {"type": "string", "minLength": 1}}},
+      "else": {"properties": {"fallback_reason": {"type": "null"}}}
+    }
+  ],
+  "$defs": {
+    "nullableString": {"type": ["string", "null"]},
+    "schemaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_deliberation_event_result"},
+        "version": {"const": 2}
+      }
+    },
+    "judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "outcome", "concern_code", "public_reason"],
+      "properties": {
+        "scope": {"enum": ["central", "local"]},
+        "outcome": {"enum": ["swayed", "unmoved", "offended"]},
+        "concern_code": {"enum": ["fiscal_capacity", "administrative_feasibility", "procedural_legitimacy", "anti_corruption", "orthodoxy", "local_stability", "staffing_capacity", "local_unrest", "elite_backlash", "local_credit", "implementation_cost", "insufficient_evidence", "personal_offense"]},
+        "public_reason": {"type": "string", "minLength": 1, "maxLength": 180}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"scope": {"const": "central"}}},
+          "then": {"properties": {"concern_code": {"enum": ["fiscal_capacity", "administrative_feasibility", "procedural_legitimacy", "anti_corruption", "orthodoxy", "local_stability", "insufficient_evidence", "personal_offense"]}}},
+          "else": {"properties": {"concern_code": {"enum": ["staffing_capacity", "local_unrest", "elite_backlash", "local_credit", "implementation_cost", "insufficient_evidence", "personal_offense"]}}}
+        }
+      ]
+    },
+    "centralEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "policy_id", "title"],
+      "properties": {
+        "kind": {"enum": ["central_session_opened", "council_convened", "central_session_shelved"]},
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "officialJudgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "scope", "office_label", "holder_name", "outcome", "outcome_label", "concern_code", "concern_label", "public_reason", "fallback"],
+      "properties": {
+        "kind": {"const": "official_judgment"},
+        "scope": {"enum": ["central", "local"]},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"type": "string", "minLength": 1, "maxLength": 120},
+        "outcome": {"enum": ["swayed", "unmoved", "offended"]},
+        "outcome_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "concern_code": {"enum": ["fiscal_capacity", "administrative_feasibility", "procedural_legitimacy", "anti_corruption", "orthodoxy", "local_stability", "staffing_capacity", "local_unrest", "elite_backlash", "local_credit", "implementation_cost", "insufficient_evidence", "personal_offense"]},
+        "concern_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "public_reason": {"type": "string", "minLength": 1, "maxLength": 180},
+        "fallback": {"type": "boolean"}
+      }
+    },
+    "voteCast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "ordinal", "office_label", "holder_name", "vote", "vote_label"],
+      "properties": {
+        "kind": {"const": "vote_cast"},
+        "ordinal": {"type": "integer", "minimum": 0},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"$ref": "https://ming-world-engine.invalid/schemas/player_deliberation/v2/player_deliberation_event_result.schema.json#/$defs/nullableString"},
+        "vote": {"enum": ["support", "oppose", "abstain", "absent"]},
+        "vote_label": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "policyOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "policy_id", "title", "mode", "mode_label", "procedural_delta", "procedural_label"],
+      "properties": {
+        "kind": {"enum": ["policy_authorized", "policy_rejected", "policy_bypassed"]},
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "mode": {"enum": ["council", "rejected", "bypass"]},
+        "mode_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "procedural_delta": {"type": "number"},
+        "procedural_label": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "localIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "action_title", "region_label", "amount"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1}
+      }
+    },
+    "localOpened": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "action_id", "action_title", "region_label", "amount", "office_label", "holder_name"],
+      "properties": {
+        "kind": {"const": "local_session_opened"},
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1},
+        "office_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "holder_name": {"type": "string", "minLength": 1, "maxLength": 120}
+      }
+    },
+    "localEndorsed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "action_id", "action_title", "region_label", "amount", "modifier_label", "base_cost", "assisted_cost"],
+      "properties": {
+        "kind": {"const": "local_assistance_endorsed"},
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1},
+        "modifier_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "base_cost": {"type": "number", "minimum": 0},
+        "assisted_cost": {"type": "number", "minimum": 0}
+      }
+    },
+    "localRefused": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "action_id", "action_title", "region_label", "amount", "reason_label"],
+      "properties": {
+        "kind": {"const": "local_assistance_refused"},
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1},
+        "reason_label": {"type": "string", "minLength": 1, "maxLength": 160}
+      }
+    },
+    "localAbandoned": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "action_id", "action_title", "region_label", "amount"],
+      "properties": {
+        "kind": {"const": "local_session_abandoned"},
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1}
+      }
+    },
+    "operationQueued": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "action_id", "action_title", "region_label", "amount", "estimated_cost"],
+      "properties": {
+        "kind": {"const": "operation_queued"},
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "action_title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "region_label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "integer", "minimum": 1},
+        "estimated_cost": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

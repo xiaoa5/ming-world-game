@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ming-world-engine"
+version = "0.1.0"
+description = "Scaffold for a Ming-era political-economy world engine."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.3,<9",
+    "jsonschema>=4.23,<5",
+]
+ui = [
+    "streamlit>=1.45,<2",
+    "pandas>=2.2,<3",
+    "plotly>=5.24,<6",
+]
+dev = [
+    "pytest>=8.3,<9",
+    "jsonschema>=4.23,<5",
+    "streamlit>=1.45,<2",
+    "pandas>=2.2,<3",
+    "plotly>=5.24,<6",
+]
+
+[tool.setuptools]
+py-modules = ["ming_sketch"]
+package-dir = {"" = ".", ming_world_engine = "src/ming_world_engine"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"ming_world_engine.historical_sources" = [
+    "packs/ming_normative_v1/*.json",
+    "packs/ming_normative_v1/*.jsonl",
+    "packs/ming_normative_v1/*.tsv",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

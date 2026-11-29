@@ -1,0 +1,567 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "chapter_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "codec_version": {
+      "const": 1
+    },
+    "content_root": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "value": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "type": "object"
+    },
+    "engine_package": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "ming-world-engine"
+        },
+        "version": {
+          "const": "0.1.0"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "entries": {
+      "items": false,
+      "maxItems": 8,
+      "minItems": 8,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "state/world.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.world",
+                "path": "schemas/save/v1/world.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "state/rng.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.rng",
+                "path": "schemas/save/v1/rng.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "state/player_session.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.player_session",
+                "path": "schemas/save/v1/player_session.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "runtime/court.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.court_runtime",
+                "path": "schemas/save/v1/court.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "runtime/deliberation.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.deliberation_runtime",
+                "path": "schemas/save/v1/deliberation.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "runtime/delegation.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.delegation_runtime",
+                "path": "schemas/save/v1/delegation.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "runtime/delegation_month.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.delegation_month_runtime",
+                "path": "schemas/save/v1/delegation_month.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "const": "preview.json"
+            },
+            "record_schema": {
+              "const": {
+                "name": "mwe.save.preview",
+                "path": "schemas/save/v1/preview.schema.json",
+                "version": 1
+              }
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "size_bytes": {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "size_bytes",
+            "sha256",
+            "record_schema"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "entry_count": {
+      "const": 9
+    },
+    "format_version": {
+      "const": 1
+    },
+    "historical_source_pack": {
+      "additionalProperties": false,
+      "properties": {
+        "content_sha256": {
+          "const": "04470f518ca1aec0bf72e9cecf8cf0593fccb9ce5fb25ab460e38b24f91143dd"
+        },
+        "metadata_sha256": {
+          "const": "408ecedafee956943b35c201fd21b95f2a0ad06b636e41ec9b2358933d445651"
+        },
+        "source_pack_id": {
+          "const": "ming-normative-grep-v1"
+        },
+        "version": {
+          "const": 1
+        }
+      },
+      "required": [
+        "source_pack_id",
+        "version",
+        "content_sha256",
+        "metadata_sha256"
+      ],
+      "type": "object"
+    },
+    "llm_runtime_restore_policy": {
+      "const": "reset_offline"
+    },
+    "month": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "profile_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "profile_version": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "record_schema": {
+      "const": {
+        "name": "mwe.save_manifest",
+        "path": "schemas/save/v1/manifest.schema.json",
+        "version": 1
+      }
+    },
+    "release_contract": {
+      "additionalProperties": false,
+      "properties": {
+        "release_id": {
+          "const": "ming_first_release_v1"
+        },
+        "schema": {
+          "const": {
+            "name": "mwe.first_release_contract",
+            "version": 1
+          }
+        },
+        "sha256": {
+          "const": "fa4295b1a129b364d70a6023992c4246c0d76cdd4abe263331ec92989cc6769b"
+        }
+      },
+      "required": [
+        "release_id",
+        "schema",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "ruleset_version": {
+      "const": "2026.07.control-plane.3"
+    },
+    "run_config_schema_version": {
+      "const": 1
+    },
+    "scenario_pack_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save_manifest",
+        "version": 1
+      }
+    },
+    "security": {
+      "additionalProperties": false,
+      "properties": {
+        "arbitrary_save_path_allowed": {
+          "const": false
+        },
+        "authentication": {
+          "const": "none"
+        },
+        "debug_restore_policy": {
+          "const": "rebuild"
+        },
+        "domain_and_ledger_authority": {
+          "const": "state/world.json"
+        },
+        "duplicate_ledger_entries": {
+          "const": false
+        },
+        "encryption": {
+          "const": "none"
+        },
+        "full_prompt_raw_response_or_reasoning_persisted": {
+          "const": false
+        },
+        "historical_llm_results_rerun": {
+          "const": false
+        },
+        "in_flight_work_persisted": {
+          "const": false
+        },
+        "integrity_model": {
+          "const": "corruption_detection_not_authentication"
+        },
+        "observed_state_persisted": {
+          "const": true
+        },
+        "player_llm_runtime_persisted": {
+          "const": false
+        },
+        "provider_client_or_transport_persisted": {
+          "const": false
+        },
+        "provider_endpoint_or_hostname_persisted": {
+          "const": false
+        },
+        "provider_secrets_persisted": {
+          "const": false
+        },
+        "signing": {
+          "const": "none"
+        },
+        "unsanitized_provider_error_persisted": {
+          "const": false
+        }
+      },
+      "required": [
+        "arbitrary_save_path_allowed",
+        "authentication",
+        "debug_restore_policy",
+        "domain_and_ledger_authority",
+        "duplicate_ledger_entries",
+        "encryption",
+        "full_prompt_raw_response_or_reasoning_persisted",
+        "historical_llm_results_rerun",
+        "in_flight_work_persisted",
+        "integrity_model",
+        "observed_state_persisted",
+        "player_llm_runtime_persisted",
+        "provider_client_or_transport_persisted",
+        "provider_endpoint_or_hostname_persisted",
+        "provider_secrets_persisted",
+        "signing",
+        "unsanitized_provider_error_persisted"
+      ],
+      "type": "object"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "source_commit": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        }
+      ]
+    },
+    "terminal_state": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ended_month": {
+              "type": "null"
+            },
+            "outcome": {
+              "type": "null"
+            },
+            "status": {
+              "const": "ongoing"
+            }
+          },
+          "required": [
+            "status",
+            "outcome",
+            "ended_month"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ended_month": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "outcome": {
+              "enum": [
+                "fallen",
+                "southern_ming",
+                "survived"
+              ]
+            },
+            "status": {
+              "const": "terminal"
+            }
+          },
+          "required": [
+            "status",
+            "outcome",
+            "ended_month"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "view_mode": {
+      "enum": [
+        "player_truth",
+        "player_fog"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "record_schema",
+    "format_version",
+    "codec_version",
+    "source_commit",
+    "ruleset_version",
+    "run_config_schema_version",
+    "engine_package",
+    "profile_id",
+    "profile_version",
+    "scenario_pack_id",
+    "seed",
+    "month",
+    "chapter_id",
+    "view_mode",
+    "terminal_state",
+    "historical_source_pack",
+    "release_contract",
+    "llm_runtime_restore_policy",
+    "security",
+    "entry_count",
+    "entries",
+    "content_root"
+  ],
+  "title": "MingWorldEngineSaveManifestV1",
+  "type": "object"
+}

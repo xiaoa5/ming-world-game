@@ -1,0 +1,82 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/court.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "conversations": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "feedback": {},
+    "next_ticket_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "next_turn_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "nonce_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "processed_nonces": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^": {}
+      },
+      "type": "object"
+    },
+    "prompt_turn_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.court_runtime",
+        "version": 1
+      }
+    },
+    "selected_office_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "thread_turn_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ticket_history": {
+      "items": {},
+      "type": "array"
+    },
+    "ticket_history_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ticket_private": {},
+    "ticket_public": {}
+  },
+  "required": [
+    "schema",
+    "conversations",
+    "selected_office_id",
+    "ticket_public",
+    "ticket_private",
+    "ticket_history",
+    "feedback",
+    "processed_nonces",
+    "next_turn_number",
+    "next_ticket_number",
+    "nonce_limit",
+    "thread_turn_limit",
+    "prompt_turn_limit",
+    "ticket_history_limit"
+  ],
+  "title": "MingWorldEngineSaveCourtV1",
+  "type": "object"
+}

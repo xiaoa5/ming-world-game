@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_runtime/v1/player_host_event_result.schema.json",
+  "title": "PlayerHostEventResultV1",
+  "description": "Public result envelope for one session-only host event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "accepted", "error_code", "message", "runtime_state"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/result_schema_tag"},
+    "accepted": {"type": "boolean"},
+    "error_code": {"type": ["string", "null"]},
+    "message": {"type": "string", "maxLength": 320},
+    "runtime_state": {"$ref": "#/$defs/runtime_state"}
+  },
+  "$defs": {
+    "result_schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_host_event_result"},
+        "version": {"const": 1}
+      }
+    },
+    "runtime_schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_runtime"},
+        "version": {"const": 1}
+      }
+    },
+    "runtime_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "llm"],
+      "properties": {
+        "schema": {"$ref": "#/$defs/runtime_schema_tag"},
+        "llm": {"$ref": "#/$defs/llm"}
+      }
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "configured",
+        "connected",
+        "status",
+        "base_url",
+        "model",
+        "timeout_s",
+        "opponent_mode",
+        "advisor_mode",
+        "campaign_assistant",
+        "message",
+        "advisor_answer",
+        "campaign_advice"
+      ],
+      "properties": {
+        "provider": {"enum": ["deterministic", "openai_compatible", "chatgpt_subscription"]},
+        "configured": {"type": "boolean"},
+        "connected": {"type": "boolean"},
+        "status": {"enum": ["offline", "configured", "ready", "warning", "error"]},
+        "base_url": {"type": "string", "maxLength": 2048},
+        "model": {"type": "string", "maxLength": 160},
+        "timeout_s": {"type": "integer", "minimum": 10, "maximum": 600},
+        "opponent_mode": {"enum": ["deterministic", "llm"]},
+        "advisor_mode": {"enum": ["off", "llm"]},
+        "campaign_assistant": {"enum": ["human", "llm_advice"]},
+        "message": {"type": "string", "maxLength": 320},
+        "advisor_answer": {"type": "string", "maxLength": 2400},
+        "campaign_advice": {"type": "string", "maxLength": 1200}
+      }
+    }
+  }
+}

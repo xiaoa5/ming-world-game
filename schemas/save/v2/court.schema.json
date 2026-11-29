@@ -1,0 +1,995 @@
+{
+  "$defs": {
+    "mwe.agents.EdictProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.agents.EdictProposal"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/mwe.agents.ProposalAction"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "expected_benefit": {
+          "type": "string"
+        },
+        "known_risk": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "title",
+        "rationale",
+        "actions",
+        "expected_benefit",
+        "known_risk",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "mwe.agents.OfficialSourceTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.agents.OfficialSourceTrace"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "hit_passage_ids": {
+          "additionalProperties": false,
+          "properties": {
+            "$mwe_type": {
+              "const": "mwe.codec.tuple"
+            },
+            "$mwe_version": {
+              "const": 2
+            },
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "type": "array"
+            }
+          },
+          "required": [
+            "$mwe_type",
+            "$mwe_version",
+            "items"
+          ],
+          "type": "object"
+        },
+        "issue_id": {
+          "type": "string"
+        },
+        "office_id": {
+          "type": "string"
+        },
+        "plan_fallback": {
+          "type": "boolean"
+        },
+        "queries": {
+          "additionalProperties": false,
+          "properties": {
+            "$mwe_type": {
+              "const": "mwe.codec.tuple"
+            },
+            "$mwe_version": {
+              "const": 2
+            },
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "$mwe_type",
+            "$mwe_version",
+            "items"
+          ],
+          "type": "object"
+        },
+        "read_passage_ids": {
+          "additionalProperties": false,
+          "properties": {
+            "$mwe_type": {
+              "const": "mwe.codec.tuple"
+            },
+            "$mwe_version": {
+              "const": 2
+            },
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "$mwe_type",
+            "$mwe_version",
+            "items"
+          ],
+          "type": "object"
+        },
+        "search_status": {
+          "type": "string"
+        },
+        "source_pack_id": {
+          "type": "string"
+        },
+        "source_pack_sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "issue_id",
+        "office_id",
+        "queries",
+        "hit_passage_ids",
+        "read_passage_ids",
+        "search_status",
+        "source_pack_id",
+        "source_pack_sha256",
+        "plan_fallback"
+      ],
+      "type": "object"
+    },
+    "mwe.agents.ProposalAction": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.agents.ProposalAction"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "actor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "amount": {
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "province": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "kind",
+        "province",
+        "amount",
+        "actor",
+        "target"
+      ],
+      "type": "object"
+    },
+    "mwe.agents.TicketDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.agents.TicketDraft"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "approval_note": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "known_tradeoffs": {
+          "type": "string"
+        },
+        "priorities": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "proposals": {
+          "items": {
+            "$ref": "#/$defs/mwe.agents.EdictProposal"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array"
+        },
+        "recommended_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "strategic_summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "title",
+        "strategic_summary",
+        "priorities",
+        "proposals",
+        "recommended_index",
+        "approval_note",
+        "known_tradeoffs",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "mwe.codec.dict": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.codec.dict"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "entries": {
+          "items": {
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/value"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "entries"
+      ],
+      "type": "object"
+    },
+    "mwe.codec.ordered_dict": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.codec.ordered_dict"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "pairs": {
+          "items": {
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/value"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "pairs"
+      ],
+      "type": "object"
+    },
+    "mwe.codec.tuple": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.codec.tuple"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/value"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "items"
+      ],
+      "type": "object"
+    },
+    "mwe.court.CourtNonceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.court.CourtNonceRecord"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "fingerprint",
+        "accepted",
+        "error_code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "mwe.court.CourtTicketSession": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.court.CourtTicketSession"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "created_month": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "created_player_revision": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "draft": {
+          "$ref": "#/$defs/mwe.agents.TicketDraft"
+        },
+        "public": {
+          "$ref": "#/$defs/mwe.codec.dict"
+        },
+        "selected_proposal_index": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "drafted",
+            "stale",
+            "queued",
+            "rejected",
+            "shelved"
+          ]
+        },
+        "ticket_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "ticket_id",
+        "draft",
+        "public",
+        "created_month",
+        "created_player_revision",
+        "status",
+        "selected_proposal_index"
+      ],
+      "type": "object"
+    },
+    "mwe.player.DelegationMonthPublicSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.player.DelegationMonthPublicSummary"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "record": {
+          "$ref": "#/$defs/mwe.codec.dict"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "record"
+      ],
+      "type": "object"
+    },
+    "mwe.player.DelegationMonthSafeMemo": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.player.DelegationMonthSafeMemo"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "record": {
+          "$ref": "#/$defs/mwe.codec.dict"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "record"
+      ],
+      "type": "object"
+    },
+    "mwe.player.DelegationNonceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.player.DelegationNonceRecord"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "applied": {
+          "type": "boolean"
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fallback": {
+          "type": "boolean"
+        },
+        "fallback_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "judgment": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/mwe.codec.dict"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "revision_after": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "revision_before": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "fingerprint",
+        "accepted",
+        "applied",
+        "revision_before",
+        "revision_after",
+        "error_code",
+        "message",
+        "judgment",
+        "fallback",
+        "fallback_reason"
+      ],
+      "type": "object"
+    },
+    "mwe.player.DeliberationNonceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.player.DeliberationNonceRecord"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "applied": {
+          "type": "boolean"
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fallback": {
+          "type": "boolean"
+        },
+        "fallback_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "judgment": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/mwe.codec.dict"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "revision_after": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "revision_before": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "fingerprint",
+        "accepted",
+        "applied",
+        "revision_before",
+        "revision_after",
+        "error_code",
+        "message",
+        "judgment",
+        "fallback",
+        "fallback_reason"
+      ],
+      "type": "object"
+    },
+    "mwe.player.PlayerApplicationError": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.player.PlayerApplicationError"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "mwe.player.PlayerCampaignResult": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.player.PlayerCampaignResult"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "active_campaign": {
+          "type": "boolean"
+        },
+        "choice_id": {
+          "type": "string"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/mwe.player.PlayerApplicationError"
+            }
+          ]
+        },
+        "execution_month": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "month_after": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "step_result": {
+          "$ref": "#/$defs/mwe.codec.dict"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "choice_id",
+        "execution_month",
+        "month_after",
+        "step_result",
+        "active_campaign",
+        "error"
+      ],
+      "type": "object"
+    },
+    "mwe.player.PlayerMonthResult": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.player.PlayerMonthResult"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "active_campaign": {
+          "type": "boolean"
+        },
+        "commands_submitted": {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        },
+        "confirmations": {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        },
+        "delivered_messages": {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/mwe.player.PlayerApplicationError"
+            }
+          ]
+        },
+        "executed_edicts": {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        },
+        "execution_month": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fired_cards": {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        },
+        "fired_events": {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        },
+        "month_after": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spent": {
+          "type": "number"
+        },
+        "transport_cut_receipts": {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "execution_month",
+        "commands_submitted",
+        "confirmations",
+        "fired_cards",
+        "fired_events",
+        "spent",
+        "executed_edicts",
+        "delivered_messages",
+        "month_after",
+        "active_campaign",
+        "transport_cut_receipts",
+        "error"
+      ],
+      "type": "object"
+    },
+    "mwe.rules.EventLogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "$mwe_type": {
+          "const": "mwe.rules.EventLogEntry"
+        },
+        "$mwe_version": {
+          "const": 2
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "month": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "period": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            }
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "year": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minimum": 0,
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "required": [
+        "$mwe_type",
+        "$mwe_version",
+        "event_id",
+        "title",
+        "kind",
+        "month",
+        "year",
+        "period",
+        "visible",
+        "summary"
+      ],
+      "type": "object"
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": [
+            "null",
+            "string",
+            "boolean",
+            "number"
+          ]
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/value"
+          },
+          "type": "array"
+        },
+        {
+          "$ref": "#/$defs/mwe.codec.tuple"
+        },
+        {
+          "$ref": "#/$defs/mwe.codec.ordered_dict"
+        },
+        {
+          "$ref": "#/$defs/mwe.rules.EventLogEntry"
+        },
+        {
+          "$ref": "#/$defs/mwe.player.PlayerApplicationError"
+        },
+        {
+          "$ref": "#/$defs/mwe.player.PlayerMonthResult"
+        },
+        {
+          "$ref": "#/$defs/mwe.player.PlayerCampaignResult"
+        },
+        {
+          "$ref": "#/$defs/mwe.agents.ProposalAction"
+        },
+        {
+          "$ref": "#/$defs/mwe.agents.EdictProposal"
+        },
+        {
+          "$ref": "#/$defs/mwe.agents.TicketDraft"
+        },
+        {
+          "$ref": "#/$defs/mwe.court.CourtTicketSession"
+        },
+        {
+          "$ref": "#/$defs/mwe.court.CourtNonceRecord"
+        },
+        {
+          "$ref": "#/$defs/mwe.player.DeliberationNonceRecord"
+        },
+        {
+          "$ref": "#/$defs/mwe.agents.OfficialSourceTrace"
+        },
+        {
+          "$ref": "#/$defs/mwe.player.DelegationNonceRecord"
+        },
+        {
+          "$ref": "#/$defs/mwe.player.DelegationMonthSafeMemo"
+        },
+        {
+          "$ref": "#/$defs/mwe.player.DelegationMonthPublicSummary"
+        },
+        {
+          "$ref": "#/$defs/mwe.codec.dict"
+        }
+      ]
+    }
+  },
+  "$id": "https://ming-world-engine.invalid/schemas/save/v2/court.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "conversations": {
+      "$ref": "#/$defs/value"
+    },
+    "feedback": {
+      "$ref": "#/$defs/value"
+    },
+    "next_ticket_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "next_turn_number": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "nonce_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "processed_nonces": {
+      "$ref": "#/$defs/value"
+    },
+    "prompt_turn_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.court_runtime",
+        "version": 2
+      }
+    },
+    "selected_office_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "thread_turn_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ticket_history": {
+      "items": {
+        "$ref": "#/$defs/value"
+      },
+      "type": "array"
+    },
+    "ticket_history_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ticket_private": {
+      "$ref": "#/$defs/value"
+    },
+    "ticket_public": {
+      "$ref": "#/$defs/value"
+    }
+  },
+  "required": [
+    "schema",
+    "conversations",
+    "selected_office_id",
+    "ticket_public",
+    "ticket_private",
+    "ticket_history",
+    "feedback",
+    "processed_nonces",
+    "next_turn_number",
+    "next_ticket_number",
+    "nonce_limit",
+    "thread_turn_limit",
+    "prompt_turn_limit",
+    "ticket_history_limit"
+  ],
+  "title": "MingWorldEngineSaveCourtV2",
+  "type": "object"
+}

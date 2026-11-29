@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_court/v2/player_court_event_result.schema.json",
+  "title": "PlayerCourtEventResultV2",
+  "description": "Strict Court V2 result containing the exact Court V2 state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "accepted",
+    "duplicate",
+    "player_revision_before",
+    "player_revision_after",
+    "error_code",
+    "message",
+    "state"
+  ],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schema_tag"},
+    "accepted": {"type": "boolean"},
+    "duplicate": {"type": "boolean"},
+    "player_revision_before": {"type": "integer", "minimum": 0},
+    "player_revision_after": {"type": "integer", "minimum": 0},
+    "error_code": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1, "maxLength": 80}
+      ]
+    },
+    "message": {"type": "string", "maxLength": 320},
+    "state": {"$ref": "player_court_state.schema.json"}
+  },
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_court_event_result"},
+        "version": {"const": 2}
+      }
+    }
+  }
+}

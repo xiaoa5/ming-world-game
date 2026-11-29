@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_runtime/v1/player_host_event.schema.json",
+  "title": "PlayerHostEventV1",
+  "description": "Strict host-only event contract for session LLM settings and advice.",
+  "oneOf": [
+    {"$ref": "#/$defs/save_settings"},
+    {"$ref": "#/$defs/test_connection"},
+    {"$ref": "#/$defs/clear_settings"},
+    {"$ref": "#/$defs/ask_advisor"},
+    {"$ref": "#/$defs/campaign_advice"}
+  ],
+  "$defs": {
+    "schema_tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_host_event"},
+        "version": {"const": 1}
+      }
+    },
+    "nonce": {"type": "string", "minLength": 1, "maxLength": 128},
+    "empty_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 0
+    },
+    "settings_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "base_url",
+        "model",
+        "api_key",
+        "timeout_s",
+        "opponent_mode",
+        "advisor_mode",
+        "campaign_assistant"
+      ],
+      "properties": {
+        "provider": {"enum": ["deterministic", "openai_compatible"]},
+        "base_url": {"type": "string", "maxLength": 2048},
+        "model": {"type": "string", "maxLength": 2048},
+        "api_key": {"type": "string", "maxLength": 4096},
+        "timeout_s": {"type": "integer", "minimum": 10, "maximum": 600},
+        "opponent_mode": {"enum": ["deterministic", "llm"]},
+        "advisor_mode": {"enum": ["off", "llm"]},
+        "campaign_assistant": {"enum": ["human", "llm_advice"]}
+      }
+    },
+    "advisor_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "advisor_id": {"enum": ["hubu", "bingbu", "neige", "silijian", ""]},
+        "question": {"type": "string", "maxLength": 600}
+      }
+    },
+    "campaign_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "campaign_id": {"type": "string", "maxLength": 128},
+        "choice_ids": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 128}
+        }
+      }
+    },
+    "save_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "event", "nonce", "payload"],
+      "properties": {
+        "schema": {"$ref": "#/$defs/schema_tag"},
+        "event": {"const": "llm_save_settings"},
+        "nonce": {"$ref": "#/$defs/nonce"},
+        "payload": {"$ref": "#/$defs/settings_payload"}
+      }
+    },
+    "test_connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "event", "nonce", "payload"],
+      "properties": {
+        "schema": {"$ref": "#/$defs/schema_tag"},
+        "event": {"const": "llm_test_connection"},
+        "nonce": {"$ref": "#/$defs/nonce"},
+        "payload": {"$ref": "#/$defs/settings_payload"}
+      }
+    },
+    "clear_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "event", "nonce", "payload"],
+      "properties": {
+        "schema": {"$ref": "#/$defs/schema_tag"},
+        "event": {"const": "llm_clear_settings"},
+        "nonce": {"$ref": "#/$defs/nonce"},
+        "payload": {"$ref": "#/$defs/empty_payload"}
+      }
+    },
+    "ask_advisor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "event", "nonce", "payload"],
+      "properties": {
+        "schema": {"$ref": "#/$defs/schema_tag"},
+        "event": {"const": "llm_ask_advisor"},
+        "nonce": {"$ref": "#/$defs/nonce"},
+        "payload": {"$ref": "#/$defs/advisor_payload"}
+      }
+    },
+    "campaign_advice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "event", "nonce", "payload"],
+      "properties": {
+        "schema": {"$ref": "#/$defs/schema_tag"},
+        "event": {"const": "llm_campaign_advice"},
+        "nonce": {"$ref": "#/$defs/nonce"},
+        "payload": {"$ref": "#/$defs/campaign_payload"}
+      }
+    }
+  }
+}

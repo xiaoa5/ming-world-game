@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ming-world-engine.invalid/schemas/player_deliberation/v3/player_deliberation_event.schema.json",
+  "title": "PlayerDeliberationEventV3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event", "nonce", "expected_player_revision", "payload"],
+  "properties": {
+    "schema": {"$ref": "#/$defs/schemaTag"},
+    "event": {"enum": ["deliberation_start_policy", "deliberation_talk_central", "deliberation_convene_central", "deliberation_resolve_vote", "deliberation_shelve_central", "deliberation_bypass_policy", "deliberation_start_local", "deliberation_talk_local", "deliberation_request_local", "deliberation_abandon_local", "deliberation_queue_operation"]},
+    "nonce": {"type": "string", "minLength": 1, "maxLength": 128},
+    "expected_player_revision": {"type": "integer", "minimum": 0},
+    "payload": {"oneOf": [{"$ref": "#/$defs/policyPayload"}, {"$ref": "#/$defs/centralTalkPayload"}, {"$ref": "#/$defs/emptyPayload"}, {"$ref": "#/$defs/bypassPayload"}, {"$ref": "#/$defs/regionAmountOperation"}, {"$ref": "#/$defs/amountOnlyOperation"}, {"$ref": "#/$defs/localTalkPayload"}]}
+  },
+  "allOf": [
+    {"if": {"properties": {"event": {"const": "deliberation_start_policy"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/policyPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_talk_central"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/centralTalkPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_convene_central"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/emptyPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_resolve_vote"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/emptyPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_shelve_central"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/emptyPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_bypass_policy"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/bypassPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_start_local"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/regionAmountOperation"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_talk_local"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/localTalkPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_request_local"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/emptyPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_abandon_local"}}}, "then": {"properties": {"payload": {"$ref": "#/$defs/emptyPayload"}}}},
+    {"if": {"properties": {"event": {"const": "deliberation_queue_operation"}}}, "then": {"properties": {"payload": {"oneOf": [{"$ref": "#/$defs/regionAmountOperation"}, {"$ref": "#/$defs/amountOnlyOperation"}]}}}}
+  ],
+  "$defs": {
+    "schemaTag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"const": "mwe.player_deliberation_event"},
+        "version": {"const": 3}
+      }
+    },
+    "emptyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "maxProperties": 0
+    },
+    "policyPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id"],
+      "properties": {"policy_id": {"type": "string", "minLength": 1, "maxLength": 160}}
+    },
+    "centralTalkPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seat_id", "argument"],
+      "properties": {
+        "seat_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "argument": {"type": "string", "minLength": 1, "maxLength": 600}
+      }
+    },
+    "bypassPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "confirmed"],
+      "properties": {
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "confirmed": {"const": true}
+      }
+    },
+    "regionAmountOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "operation_shape", "region", "amount"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "operation_shape": {"const": "region_amount"},
+        "region": {"type": "string", "minLength": 1, "maxLength": 40},
+        "amount": {"type": "integer", "minimum": 1, "maximum": 200}
+      }
+    },
+    "amountOnlyOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "operation_shape", "amount"],
+      "properties": {
+        "action_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "operation_shape": {"const": "amount_only"},
+        "amount": {"type": "integer", "minimum": 1, "maximum": 200}
+      }
+    },
+    "localTalkPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argument"],
+      "properties": {"argument": {"type": "string", "minLength": 1, "maxLength": 600}}
+    }
+  }
+}

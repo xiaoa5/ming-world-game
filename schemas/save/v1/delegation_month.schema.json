@@ -1,0 +1,38 @@
+{
+  "$id": "https://ming-world-engine.invalid/schemas/save/v1/delegation_month.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "memo_limit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "plan_memos": {
+      "items": {},
+      "type": "array"
+    },
+    "public_summaries": {
+      "items": {},
+      "type": "array"
+    },
+    "schema": {
+      "const": {
+        "name": "mwe.save.delegation_month_runtime",
+        "version": 1
+      }
+    },
+    "summary_limit": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "plan_memos",
+    "public_summaries",
+    "memo_limit",
+    "summary_limit"
+  ],
+  "title": "MingWorldEngineSaveDelegationMonthV1",
+  "type": "object"
+}
